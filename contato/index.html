@@ -13,54 +13,74 @@
 <link as="image" href="../assets/images/painel-negocio-sm.webp" rel="preload"/>
 </head>
 <body><a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header class="nav" id="top"><a aria-label="Lobo Analytics &amp; Business — Início" class="nav__brand" href="../index.html"><img alt="" class="nav__mark" decoding="async" height="44" src="../assets/logo-simbolo-oficial.png" width="44"/><span>Lobo <span style="font-weight:400">Analytics &amp; Business</span></span></a>
+<header class="nav nav--adaptive" id="top"><a aria-label="Lobo Analytics &amp; Business — Início" class="nav__brand" href="../index.html"><img alt="" class="nav__mark" decoding="async" height="44" src="../assets/logo-simbolo-oficial.png" width="44"/><span>Lobo <span style="font-weight:400">Analytics &amp; Business</span></span></a>
 <div class="nav__right">
-<div class="nav__contact"><a class="btn btn--solid btn--sm" href="../contato/index.html">Contato</a></div><button aria-controls="menu" aria-expanded="false" class="menu-btn" data-menu-toggle="" type="button">Menu <span aria-hidden="true" class="menu-lines"><i></i><i></i><i></i></span></button></div>
+<div class="nav__contact"><a aria-label="Conversar com a Lobo no WhatsApp" class="btn btn--sm btn--whatsapp" data-whatsapp-link="" href="https://wa.me/5561992198031" rel="noopener noreferrer" target="_blank">WhatsApp</a></div><button aria-controls="menu" aria-expanded="false" class="menu-btn" data-menu-toggle="" type="button">Menu <span aria-hidden="true" class="menu-lines"><i></i><i></i><i></i></span></button></div>
 </header>
 <nav aria-hidden="true" aria-label="Menu principal" class="menu-panel" id="menu">
-<div class="menu-panel__list"><a href="../index.html">Início</a><a href="../servicos/index.html">Serviços</a><a href="../sobre/index.html">Sobre a Lobo</a><a href="../contato/index.html">Contato</a></div>
-<div class="menu-panel__meta"><span>Estratégia que orienta. Tecnologia que transforma.</span><a href="https://www.linkedin.com/in/miguellobo001/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a></div>
+<div class="menu-panel__list"><a href="../index.html">Início</a><a href="../servicos/index.html">Serviços</a><a href="../sobre/index.html">Sobre a Lobo</a><a href="../contato/index.html">Contato</a><a data-whatsapp-link="" href="https://wa.me/5561992198031" rel="noopener noreferrer" target="_blank">WhatsApp</a></div>
+<div class="menu-panel__meta"><span>Estratégia que orienta. Tecnologia que transforma.</span></div>
 </nav>
 <main id="conteudo">
 <section class="page-hero wrap">
 <p class="eyebrow">Contato / Sua empresa</p>
-<h1 class="page-hero__title">Vamos conversar<br/><em class="accent-serif">sobre o seu projeto?</em></h1>
+<h1 class="page-hero__title">Conte o que está <em class="accent-serif">acontecendo na sua empresa.</em></h1>
 <div class="page-hero__aside">
-<p>Conte qual desafio quer resolver. Não precisa chegar com a solução pronta.</p>
+<p>Descreva a situação e escolha os assuntos que mais preocupam você. Isso ajuda a preparar nossa primeira conversa.</p>
 </div>
 </section>
 <section class="dark-block">
-<div class="wrap contact-box">
-<div>
-<h2>Um bom projeto começa com uma <em class="accent-serif">boa conversa.</em></h2>
-<p>Vamos entender sua necessidade e identificar se faz sentido começar pelo diagnóstico, pela execução ou pelo acompanhamento estratégico.</p><a class="btn btn--cream" href="https://www.linkedin.com/in/miguellobo001/" rel="noopener noreferrer" target="_blank">Conversar pelo LinkedIn ↗</a></div>
-<div class="form-note">
-<p class="eyebrow">Prepare sua mensagem</p><label for="projectMessage">O que você gostaria de melhorar?</label><textarea id="projectMessage">Olá! Gostaria de conversar sobre um projeto com a Lobo Analytics &amp; Business. Meu principal desafio é...</textarea><button class="btn btn--cream" data-copy-message="" type="button">Copiar mensagem <span class="arrow">→</span></button>
-<p class="note">A mensagem é copiada para você enviar pelo LinkedIn. Este site não coleta nem envia os dados digitados.</p>
+<div class="contact-box wrap contact-box--qualified">
+<div class="lobo-contact-intro"><figure class="contact-founder-photo"><img alt="Simulação de Miguel Lobo em uma conversa de consultoria, gerada por IA" height="1448" loading="lazy" src="../assets/images/fundador-reuniao.webp" width="1086"/><figcaption>Prévia conceitual · Imagem gerada por IA</figcaption></figure>
+<p>A primeira conversa é gratuita. Vamos ouvir seu contexto e avaliar se podemos ajudar.</p></div>
+<div class="lobo-form" id="pre-diagnostico">
+<p class="eyebrow">Conte sobre sua empresa</p>
+<p class="lobo-form__intro">Preencha os campos abaixo. Ao final, você escolhe se prefere enviar a mensagem por e-mail ou WhatsApp.</p>
+<form class="lobo-form__fields" id="lobo-contact-form">
+<div class="lobo-form__row">
+<label>Seu nome <span aria-hidden="true">*</span><input autocomplete="name" maxlength="100" name="nome" placeholder="Como podemos chamar você?" required="" type="text"/></label>
+<label>E-mail <span aria-hidden="true">*</span><input autocomplete="email" maxlength="120" name="email" placeholder="voce@empresa.com.br" required="" type="email"/></label>
 </div>
+<div class="lobo-form__row">
+<label>Nome da empresa <span aria-hidden="true">*</span><input autocomplete="organization" maxlength="120" name="empresa" placeholder="Sua empresa" required="" type="text"/></label>
+<label>Tamanho da empresa <span aria-hidden="true">*</span>
+<select name="porte" required=""><option disabled="" selected="" value="">Selecione</option><option>1 a 10 pessoas</option><option>11 a 50 pessoas</option><option>51 a 200 pessoas</option><option>Mais de 200 pessoas</option><option>Prefiro não informar</option></select>
+</label>
 </div>
+<fieldset class="lobo-form__problems">
+<legend>Quais desafios sua empresa enfrenta?</legend>
+<p>Você pode marcar mais de um.</p>
+<div class="lobo-form__checks">
+<label><input name="desafios" type="checkbox" value="Margens, custos ou fluxo de caixa"/><span>Margens, custos ou fluxo de caixa</span></label>
+<label><input name="desafios" type="checkbox" value="Processos manuais e retrabalho"/><span>Processos manuais e retrabalho</span></label>
+<label><input name="desafios" type="checkbox" value="Indicadores pouco confiáveis ou inexistentes"/><span>Indicadores pouco confiáveis</span></label>
+<label><input name="desafios" type="checkbox" value="Vendas, clientes ou previsão de demanda"/><span>Vendas, clientes ou previsão de demanda</span></label>
+<label><input name="desafios" type="checkbox" value="Dados espalhados entre sistemas"/><span>Dados espalhados entre sistemas</span></label>
+<label><input name="desafios" type="checkbox" value="Automação ou inteligência artificial"/><span>Automação ou inteligência artificial</span></label>
+<label><input name="desafios" type="checkbox" value="Ainda não sei por onde começar"/><span>Ainda não sei por onde começar</span></label>
+<label><input name="desafios" type="checkbox" value="Outro desafio"/><span>Outro desafio</span></label>
+</div>
+</fieldset>
+<label class="lobo-form__message">Conte mais sobre o contexto (opcional)<textarea maxlength="1000" name="mensagem" placeholder="O que está acontecendo e o que você gostaria de melhorar?" rows="4"></textarea></label>
+<div class="lobo-form__actions">
+<button class="btn btn--cream" type="submit">Preparar e-mail </button>
+<button class="btn btn--whatsapp" data-contact-whatsapp="" type="button">Enviar pelo WhatsApp </button>
+</div>
+<p aria-live="polite" class="lobo-form__notice" id="contact-form-status">A mensagem será preparada no aplicativo escolhido. Você revisa e confirma o envio. Não guardamos as informações neste site.</p>
+</form>
+</div></div>
 </section>
 </main>
-<footer class="footer" id="rodape">
-<div class="footer__invite wrap">
-<div class="footer__meta eyebrow"><span>Contato / Lobo Analytics &amp; Business</span><span>Brasil · Atuação remota</span></div>
-<h2 class="footer__title">O próximo passo começa<br/><span><em class="accent-serif">com uma conversa.</em></span></h2>
-<div class="footer__reach">
-<p>Conte o desafio da sua empresa. Vamos entender o cenário e descobrir por onde faz sentido começar.</p>
-<div class="footer__actions"><a class="btn btn--cream" href="../contato/index.html">Converse sobre seu projeto <span class="arrow">→</span></a><a href="https://www.linkedin.com/in/miguellobo001/" rel="noopener noreferrer" style="font-size:13px;text-decoration:underline;text-underline-offset:5px" target="_blank">LinkedIn ↗</a></div>
-</div>
-</div>
+<footer class="footer footer--contact-compact" id="rodape">
 <div class="footer__bar wrap">
 <ul class="footer__links">
 <li><a class="micro" href="../index.html">Início</a></li>
 <li><a class="micro" href="../servicos/index.html">Serviços</a></li>
-
-
 <li><a class="micro" href="../sobre/index.html">Sobre</a></li>
 <li><a class="micro" href="../contato/index.html">Contato</a></li>
-</ul><span class="footer__legal">© 2026 Lobo Analytics &amp; Business</span><a class="micro" href="#top">Voltar ao topo ↑</a></div>
+</ul><span class="footer__legal">© 2026 Lobo Analytics &amp; Business</span><a class="micro" href="#top">Voltar ao topo</a></div>
 <p aria-hidden="true" class="footer__name">Lobo.</p>
 </footer>
 <script defer="" src="../assets/script.js"></script>
-<script defer="" src="../assets/motion.js"></script></body>
+<script defer="" src="../assets/motion.js"></script><script defer="" src="../assets/contact.js"></script></body>
 </html>
