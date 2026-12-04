@@ -3332,3 +3332,154 @@ body { padding-top: var(--nav-height); }
   .offer-flow .number-list__item { padding: 21px 0 23px; }
   .offer-flow .number-list__item h3 { font-size: 24px; }
 }
+
+/* Revisão editorial de ritmo vertical — dez/2026.
+   Ajustes localizados nas seções internas, sem tocar no hero/carrossel. */
+@media (min-width: 731px) {
+  .page-hero { padding-top: clamp(43px, 4.5vw, 62px); padding-bottom: clamp(49px, 5.5vw, 72px); }
+  .page-hero__title { margin-top: 26px; margin-bottom: 22px; }
+  .dark-block:not(.offer-flow), .light-block { padding-top: clamp(62px, 6vw, 80px); padding-bottom: clamp(62px, 6vw, 80px); }
+  .offer-flow { padding-top: clamp(66px, 6.5vw, 88px); padding-bottom: clamp(68px, 6.5vw, 88px); }
+  .offer-flow .split-list > div:first-child { margin-bottom: 30px; }
+  .offer-flow .statement { margin-bottom: 19px; }
+  .method-integrated__lead { margin-bottom: 32px; }
+  .founder-feature__content { padding-top: clamp(36px, 5vw, 78px); padding-bottom: clamp(36px, 5vw, 78px); }
+}
+@media (max-width: 730px) {
+  .page-hero { padding-top: 35px; padding-bottom: 44px; }
+  .page-hero__title { margin-top: 19px; margin-bottom: 20px; }
+  .dark-block:not(.offer-flow), .light-block { padding-top: 49px; padding-bottom: 53px; }
+  .offer-flow { padding-top: 54px; padding-bottom: 55px; }
+  .offer-flow .statement { margin-bottom: 16px; }
+  .offer-flow .split-list > div:first-child { margin-bottom: 23px; }
+  .offer-flow .number-list__item { padding-top: 19px; padding-bottom: 21px; }
+  .method-integrated__lead { margin-bottom: 23px; }
+}
+
+/* Ajustes responsivos pontuais — dez/2026.
+   O layout desktop, o carrossel e o degradê de 15% da home permanecem intactos. */
+
+/* 1. Cabeçalho: em telefones estreitos, o WhatsApp segue acessível pelo menu,
+   mas não disputa espaço com o nome da marca e o botão de navegação. */
+@media (max-width: 365px) {
+  .nav.nav--adaptive .nav__contact {
+    display: none;
+  }
+  .nav.nav--adaptive .nav__right {
+    gap: 8px;
+  }
+  .nav.nav--adaptive .nav__brand {
+    min-width: 0;
+  }
+}
+
+/* 2. Home: enquadramento próprio do tablet, evitando cortar o lado direito
+   da fotografia quando as duas colunas ainda estão lado a lado. */
+@media (min-width: 731px) and (max-width: 1050px) {
+  .hero__intro {
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    gap: clamp(16px, 2.3vw, 24px);
+  }
+  .hero__intro .hero__art {
+    height: clamp(310px, 36vw, 350px);
+  }
+  .hero__intro .hero__art img {
+    object-position: 46% center;
+  }
+}
+
+/* 3. Retratos do fundador: altura proporcional no celular, sem deixar uma
+   fotografia ocupar quase toda a tela antes do texto editorial. */
+@media (max-width: 730px) {
+  .studio-founder__photo img {
+    height: clamp(260px, 78vw, 330px);
+    object-position: center 27%;
+  }
+  .founder-feature__frame {
+    height: clamp(280px, 85vw, 380px);
+  }
+  .founder-preview__photo {
+    height: clamp(290px, 85vw, 370px);
+  }
+}
+
+/* TESTE 04 — cabeçalhos internos alinhados com o conteúdo abaixo.
+   A largura útil é limitada; título e descrição dividem a mesma linha
+   no desktop, com separação controlada. A home permanece intacta. */
+@media (min-width: 1051px) {
+  .page-hero.wrap {
+    width: calc(100% - 2 * var(--lpad));
+    max-width: 1800px;
+    padding-top: clamp(40px, 3.6vw, 62px);
+    padding-bottom: clamp(44px, 4vw, 66px);
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 1fr);
+    column-gap: clamp(30px, 2.5vw, 52px);
+    align-items: center;
+  }
+  .page-hero.wrap > .eyebrow,
+  .page-hero.wrap > .breadcrumb {
+    grid-column: 1 / -1;
+    margin-bottom: 22px;
+  }
+  .page-hero__title {
+    grid-column: 1;
+    max-width: 820px;
+    margin: 0;
+    font-size: clamp(50px, 4.7vw, 80px);
+    line-height: 1.07;
+  }
+  .page-hero__aside {
+    grid-column: 2;
+    align-self: center;
+    max-width: 510px;
+    width: 100%;
+    margin: 0;
+  }
+  .page-hero__aside p {
+    max-width: 510px;
+    margin: 0;
+    line-height: 1.57;
+  }
+  .page-hero__aside .lobo-cta-pair { margin-top: 20px; }
+}
+@media (min-width: 731px) and (max-width: 1050px) {
+  .page-hero.wrap {
+    padding-top: 34px;
+    padding-bottom: 44px;
+    min-height: 0;
+  }
+  .page-hero__title {
+    max-width: 850px;
+    margin: 19px 0 18px;
+    font-size: clamp(45px, 6.25vw, 65px);
+    line-height: 1.08;
+  }
+  .page-hero__aside {
+    max-width: 680px;
+    width: 100%;
+    margin: 0;
+  }
+  .page-hero__aside p { margin: 0; line-height: 1.58; }
+  .page-hero__aside .lobo-cta-pair { margin-top: 20px; }
+}
+@media (max-width: 730px) {
+  .page-hero.wrap {
+    padding-top: 25px;
+    padding-bottom: 35px;
+    min-height: 0;
+  }
+  .page-hero__title {
+    margin: 16px 0;
+    max-width: 100%;
+    line-height: 1.09;
+  }
+  .page-hero__aside {
+    margin: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .page-hero__aside p { margin: 0; line-height: 1.6; }
+  .page-hero__aside .lobo-cta-pair { margin-top: 18px; }
+}

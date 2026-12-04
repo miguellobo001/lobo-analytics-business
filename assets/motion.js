@@ -19,7 +19,17 @@
     '.footer__reach', '.page-hero__title', '.page-hero__aside',
     '.dark-block .statement', '.dark-block .body', '.dark-block .number-list__item',
     '.light-block .statement', '.light-block .feature-row', '.special-card',
-    '.approach-band', '.value-item', '.service-link', '.project-mosaic__tile'
+    '.approach-band', '.value-item', '.service-link', '.project-mosaic__tile',
+    // Elementos adicionados nas últimas versões, antes fora da revelação.
+    '.studio-founder__photo', '.studio-founder__content',
+    '.founder-feature__content', '.founder-feature__frame',
+    '.method-integrated__title', '.method-integrated__lead',
+    '.process__more', '.featured__lead', '.featured__actions',
+    '.page-hero .eyebrow', '.page-hero .breadcrumb',
+    '.dark-block .eyebrow', '.light-block .eyebrow',
+    '.light-block .wrap > p:not(.eyebrow)',
+    '.contact-box .lobo-contact-intro', '.contact-box .lobo-form__intro',
+    '.value-grid > .eyebrow'
   ];
   // querySelectorAll já elimina duplicatas entre seletores agrupados.
   const revealNodes = document.querySelectorAll(selectors.join(','));
@@ -27,11 +37,16 @@
   const updateReveals = () => {
     revealsQueued = false;
     const h = innerHeight;
-    const start = h * .91;
-    const distance = Math.max(105, Math.min(200, h * .22));
+    const start = h * .93;
+    const distance = Math.max(95, Math.min(165, h * .18));
+    const atPageEnd = window.scrollY + h >= document.documentElement.scrollHeight - 3;
     for (const el of revealNodes) {
       const r = el.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (start - r.top) / distance));
+      // A leitura permanece nítida acima da borda inferior da tela.
+      // No fim da página, não deixar conteúdo visível preso na fase do fade.
+      const p = atPageEnd && r.top < h
+        ? 1
+        : Math.max(0, Math.min(1, (start - r.top) / distance));
       el.style.setProperty('--reveal-progress', p.toFixed(3));
     }
   };
