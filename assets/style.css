@@ -11,7 +11,7 @@
   --ink: #102631;
   --dark2: #173743;
   --muted: #53646b;
-  --copper-text: #946947;
+  --copper-text: #805637;
   --edge: rgba(16,38,49,.18);
   --lpad: clamp(24px,3.6vw,60px);
   --dark: #102631;
@@ -134,16 +134,16 @@ img {
 }
 
 .btn--cta-project {
-  background: var(--copper);
-  color: var(--paper);
-  border-color: var(--copper);
+  background: #b88965;
+  color: var(--dark);
+  border-color: #b88965;
   box-shadow: 0 10px 30px rgba(184,139,95,.18);
 }
 
 .btn--cta-project:hover {
   background: #c6986f;
   border-color: #c6986f;
-  color: var(--paper);
+  color: var(--dark);
 }
 
 .btn--sm {
