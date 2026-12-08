@@ -948,7 +948,7 @@ img {
 }
 
 .breadcrumb span {
-  color: #946947;
+  color: var(--copper-text);
 }
 
 .skip {
