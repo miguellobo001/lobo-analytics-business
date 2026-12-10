@@ -3483,3 +3483,44 @@ body { padding-top: var(--nav-height); }
   .page-hero__aside p { margin: 0; line-height: 1.6; }
   .page-hero__aside .lobo-cta-pair { margin-top: 18px; }
 }
+
+
+/* Ritmo editorial compartilhado — dez/2026.
+   Reduz o espaço de transição, não a área de leitura ou de interação.
+   Preserva o enquadramento, máscaras e transições do hero da home. */
+:root {
+  --section-space: clamp(38px, 4.2vw, 58px);
+  --offer-space: clamp(42px, 4.6vw, 64px);
+}
+main > .dark-block:not(.offer-flow), main > .light-block,
+.guide-article > .guide-chapter { padding-block: var(--section-space); }
+main > .offer-flow { padding-block: var(--offer-space); }
+main > .page-hero.wrap { padding-top:clamp(25px,2.7vw,40px); padding-bottom:clamp(28px,3vw,44px); }
+main > .method-integrated { padding-block:var(--section-space); }
+.studio--founder { padding-block:clamp(38px,4.3vw,64px); }
+.services { padding-bottom:clamp(26px,3vw,42px); }
+.process { padding-block:clamp(30px,3.3vw,46px); }
+.process__title { margin-bottom:clamp(24px,3vw,42px); }
+.featured { padding-top:clamp(30px,3.3vw,46px); }
+.footer { padding-top:clamp(34px,4vw,54px); }
+.footer__title { margin-block:20px; }
+.footer__reach { margin-bottom:25px; }
+.footer__name { margin-top:24px; }
+.footer--contact-compact { padding-top:clamp(28px,3vw,42px); }
+.footer--contact-compact .footer__name { margin-top:24px; }
+.guide-article > .guide-chapter.light-block + .guide-chapter.light-block { border-top:1px solid var(--edge); }
+@media(min-width:1051px) {
+  .page-hero.wrap > .eyebrow,.page-hero.wrap > .breadcrumb { margin-bottom:17px; }
+  .studio-founder { gap:clamp(32px,4.5vw,76px); }
+  .process__item { padding-block:12px; }
+}
+@media(max-width:730px) {
+  :root { --section-space:34px; --offer-space:38px; }
+  main > .page-hero.wrap { padding-top:22px; padding-bottom:27px; }
+  .studio--founder { padding-block:34px; }
+  .process { padding-block:30px; }
+  .featured { padding-top:28px; }
+  .footer__title { margin-block:18px; }
+  .footer__reach { margin-bottom:22px; }
+  .footer__name { margin-top:25px; }
+}
