@@ -21,7 +21,7 @@ contato:
 # endereco: URL /exec do Google Apps Script (integracoes/google-apps-script/).
 # Vazio = o formulário volta ao modo antigo e abre o aplicativo de e-mail.
 formulario:
-  endereco: ""
+  endereco: "https://script.google.com/macros/s/AKfycby210VprZYGP1Q6glUBtsWtIPEsuFa1jOQTfJEiLQdc-LxMYKpZN2ylFhpAULl2oRP3kQ/exec"
   prazo_resposta: "em até 1 dia útil"
 
 # Documentos internos, testes e ferramentas não são publicados.
