@@ -27,7 +27,6 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 ### Conteúdo a confirmar
 - [ ] `[CONFIRMAR]` Prazo típico do Diagnóstico Empresarial, para usar nas páginas.
 - [ ] `[CONFIRMAR]` Amostras reais da voz da equipe em `.agents/skills/voz-lobo/referencias.md`.
-- [ ] `[CONFIRMAR]` Número de WhatsApp `+55 61 99219-8031`: o documento antigo de contato alertava para "registros históricos divergentes". Confirmar que é o número certo (está no site, no `_config.yml` e no `contact.js`).
 
 ### Responsável: Miguel
 - [ ] Conferir na planilha "Contatos do site" as linhas de teste (Teste Claude 1 a 4 e a do `testarEnvio`) e os e-mails de aviso; depois, apagar as linhas de teste.
@@ -47,8 +46,9 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
   - Na raiz ficam só o `AGENTS.md` e o `CLAUDE.md` (as ferramentas de IA os procuram ali) e o `README.md` (exibido pelo GitHub).
   - Novos registros de entrega vão para este histórico, não para arquivos `.md` novos na raiz (regra no `AGENTS.md`).
   - Os parâmetros técnicos ainda válidos do README antigo (carrossel e título rotativo) foram conferidos no código e copiados para o README novo.
-- **Pendências novas** tiradas dos documentos antigos: validações de SEO pós-publicação, confirmação do número de WhatsApp e contatos duplicados no código.
+- **Pendências novas** tiradas dos documentos antigos: validações de SEO pós-publicação e contatos duplicados no código.
 - **Pendência concluída:** "Limpeza de documentos antigos".
+- **Confirmado pelo Miguel:** o número de WhatsApp `+55 61 99219-8031` está correto. A pendência aberta a partir do alerta do documento antigo foi encerrada.
 - **Verificação:** o site montado ficou idêntico, arquivo por arquivo, ao de antes da limpeza.
 
 ### 12/12/2026 — Histórico do projeto
