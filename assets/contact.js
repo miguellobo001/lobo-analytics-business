@@ -2,7 +2,8 @@
  * Canais de contato da Lobo.
  * Para trocar telefone ou e-mail, edite SOMENTE os valores abaixo.
  * Número de WhatsApp: DDI + DDD + número, sem espaços.
- * Não há servidor: o formulário abre o cliente de e-mail ou o WhatsApp.
+ * Formulário: envia para o Google Apps Script definido em _config.yml
+ * (formulario.endereco). Sem endereço, abre o aplicativo de e-mail.
  */
 (() => {
   'use strict';
@@ -48,18 +49,75 @@
     return {subject:'Contato pelo site — '+ String(fields.get('empresa') || 'Lobo').trim(), message:lines.join('\n')};
   }
 
+  /* Envio direto: os dados vão para o Google Apps Script configurado em
+     _config.yml (formulario.endereco), que grava na planilha e avisa por e-mail.
+     Sem endereço configurado, mantém o modo antigo (aplicativo de e-mail). */
+  const endpoint = form.dataset.endpoint || '';
+  const prazo = form.dataset.prazo || '';
+  const submitButton = form.querySelector('[data-contact-submit]');
+  const submitLabel = submitButton?.textContent;
+  const loadedAt = Date.now();
+  let sending = false;
+
+  function setStatus(text, state) {
+    if (!status) return;
+    status.textContent = text;
+    if (state) status.dataset.state = state; else delete status.dataset.state;
+  }
+
+  function collect() {
+    const fields = new FormData(form);
+    const value = name => String(fields.get(name) || '').trim();
+    return {
+      nome: value('nome'),
+      email: value('email'),
+      empresa: value('empresa'),
+      porte: value('porte'),
+      desafios: fields.getAll('desafios'),
+      mensagem: value('mensagem'),
+      site: value('site'), // campo-armadilha: pessoas não o veem
+      tempo: Date.now() - loadedAt,
+      pagina: location.pathname
+    };
+  }
+
+  async function sendDirect() {
+    if (sending || !form.reportValidity()) return;
+    sending = true;
+    if (submitButton) { submitButton.disabled = true; submitButton.textContent = 'Enviando…'; }
+    setStatus('Enviando sua mensagem…');
+    try {
+      // text/plain evita a verificação prévia de CORS, que o Apps Script não atende.
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        body: JSON.stringify(collect())
+      });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.erro || 'falha');
+      form.reset();
+      setStatus('Recebemos sua mensagem.' + (prazo ? ' Respondemos ' + prazo + ' pelo e-mail informado.' : ' Vamos responder pelo e-mail informado.'), 'ok');
+    } catch (error) {
+      setStatus('Não conseguimos enviar agora. Tente de novo em instantes ou use o botão "Enviar pelo WhatsApp".', 'erro');
+    } finally {
+      sending = false;
+      if (submitButton) { submitButton.disabled = false; submitButton.textContent = submitLabel; }
+    }
+  }
+
   form.addEventListener('submit', event => {
     event.preventDefault();
+    if (endpoint) { sendDirect(); return; }
     const payload = compose();
     if (!payload) return;
     window.location.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent(payload.subject) + '&body=' + encodeURIComponent(payload.message);
-    if (status) status.textContent = 'Seu aplicativo de e-mail será aberto com a mensagem pronta. Revise e envie para concluir.';
+    setStatus('Seu aplicativo de e-mail será aberto com a mensagem pronta. Revise e envie para concluir.');
   });
 
   whatsAppButton?.addEventListener('click', () => {
     const payload = compose();
     if (!payload) return;
     window.open(baseWhatsApp + '?text=' + encodeURIComponent(payload.message), '_blank', 'noopener,noreferrer');
-    if (status) status.textContent = 'O WhatsApp foi aberto com os dados preenchidos. Revise e envie a mensagem para concluir.';
+    setStatus('O WhatsApp foi aberto com os dados preenchidos. Revise e envie a mensagem para concluir.');
   });
 })();

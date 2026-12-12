@@ -2591,6 +2591,13 @@ body {
 .lobo-form__actions {display:flex; gap:10px; flex-wrap:wrap;}
 .lobo-form__actions .btn {min-height:46px; text-align:center;}
 .lobo-form__notice {font-size:12px!important; color:#bdc9cc!important; line-height:1.5!important; margin:0!important;}
+.lobo-form__status {margin:0; font-size:14px; line-height:1.5; font-weight:600; color:var(--paper);}
+.lobo-form__status:empty {display:none;}
+.lobo-form__status[data-state="ok"] {color:#cfe0c3;}
+.lobo-form__status[data-state="erro"] {color:#f0b9a4;}
+.lobo-form__actions .btn:disabled {opacity:.6; cursor:progress; transform:none;}
+/* Campo-armadilha contra robôs: fora da tela e fora da navegação por teclado. */
+.lobo-form__armadilha {position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden;}
 @media(max-width:900px){.contact-box--qualified{grid-template-columns:1fr;}.lobo-contact-intro .contact-founder-photo{max-width:450px}}
 @media(max-width:730px){.lobo-form__row,.lobo-form__checks{grid-template-columns:1fr;}.lobo-form__actions .btn{flex:1 1 100%;}.lobo-form {padding:22px 18px;}.contact-box--qualified{gap:24px;}.lobo-contact-intro .contact-founder-photo{display:none;}}
 

@@ -132,8 +132,11 @@
 <p>A primeira conversa é gratuita. Vamos ouvir seu contexto e avaliar se podemos ajudar.</p></div>
 <div class="lobo-form" id="pre-diagnostico">
 <p class="eyebrow">Informações para a conversa</p>
-<p class="lobo-form__intro">Preencha os campos abaixo. Ao final, você escolhe se prefere enviar a mensagem por e-mail ou WhatsApp.</p>
-<form class="lobo-form__fields" id="lobo-contact-form">
+{%- assign envio_direto = site.formulario.endereco | size | at_least: 0 -%}
+{% if envio_direto > 0 %}<p class="lobo-form__intro">Preencha os campos abaixo e envie. Se preferir, mande as mesmas informações pelo WhatsApp.</p>
+{% else %}<p class="lobo-form__intro">Preencha os campos abaixo. Ao final, você escolhe se prefere enviar a mensagem por e-mail ou WhatsApp.</p>
+{% endif %}<form class="lobo-form__fields" data-endpoint="{{ site.formulario.endereco }}" data-prazo="{{ site.formulario.prazo_resposta }}" id="lobo-contact-form">
+<div aria-hidden="true" class="lobo-form__armadilha"><label>Deixe este campo em branco<input autocomplete="off" name="site" tabindex="-1" type="text"/></label></div>
 <div class="lobo-form__row">
 <label>Seu nome <span aria-hidden="true">*</span><input autocomplete="name" maxlength="100" name="nome" placeholder="Como podemos chamar você?" required="" type="text"/></label>
 <label>E-mail <span aria-hidden="true">*</span><input autocomplete="email" maxlength="120" name="email" placeholder="voce@empresa.com.br" required="" type="email"/></label>
@@ -160,10 +163,13 @@
 </fieldset>
 <label class="lobo-form__message">Conte mais sobre o contexto (opcional)<textarea maxlength="1000" name="mensagem" placeholder="O que está acontecendo e o que você gostaria de melhorar?" rows="4"></textarea></label>
 <div class="lobo-form__actions">
-<button class="btn btn--cream" type="submit">Preparar e-mail </button>
-<button class="btn btn--whatsapp" data-contact-whatsapp="" type="button">Enviar pelo WhatsApp </button>
+<button class="btn btn--cream" data-contact-submit="" type="submit">{% if envio_direto > 0 %}Enviar mensagem{% else %}Preparar e-mail{% endif %}</button>
+<button class="btn btn--whatsapp" data-contact-whatsapp="" type="button">Enviar pelo WhatsApp</button>
 </div>
-<p aria-live="polite" class="lobo-form__notice" id="contact-form-status">A mensagem será preparada no aplicativo escolhido. Você revisa e confirma o envio. Não guardamos as informações neste site.</p>
+<p class="lobo-form__status" id="contact-form-status" role="status"></p>
+{% if envio_direto > 0 %}<p class="lobo-form__notice">Usamos estes dados só para responder ao seu contato. Eles ficam guardados na conta Google da Lobo por até 2 anos e não são compartilhados. Para corrigir ou excluir suas informações, escreva para {{ site.contato.email }}.</p>
+{% else %}<p class="lobo-form__notice">A mensagem será preparada no aplicativo escolhido. Você revisa e confirma o envio. Não guardamos as informações neste site.</p>
+{% endif %}
 </form>
 </div></div>
 </section>

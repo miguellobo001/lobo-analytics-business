@@ -15,12 +15,21 @@ contato:
   telefone: "(61) 99219-8031"
   local: "Brasília – DF · Atendimento em todo o Brasil"
   slogan: "O resultado começa agora."
+  email: "miguellobo001@gmail.com"
+
+# Formulário de contato (contato/index.html).
+# endereco: URL /exec do Google Apps Script (integracoes/google-apps-script/).
+# Vazio = o formulário volta ao modo antigo e abre o aplicativo de e-mail.
+formulario:
+  endereco: ""
+  prazo_resposta: "em até 1 dia útil"
 
 # Documentos internos, testes e ferramentas não são publicados.
 exclude:
   - "*.md"
   - docs/
   - tests/
+  - integracoes/
   - Gemfile
   - Gemfile.lock
   - vendor/
