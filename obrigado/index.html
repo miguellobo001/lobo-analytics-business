@@ -1,0 +1,84 @@
+---
+# Página de confirmação do formulário de contato.
+# Fora do Google (noindex) e do sitemap.xml: só chega aqui quem enviou o formulário.
+# Futuro Google Ads: cadastrar a conversão como "URL contém /obrigado/".
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#f2eee7"/>
+    <title>Mensagem recebida | Lobo Analytics &amp; Business</title>
+    <meta name="description" content="Recebemos sua mensagem. A Lobo Analytics responde {{ site.formulario.prazo_resposta }}."/>
+    <meta name="robots" content="noindex, follow"/>
+    <link href="{{ '/assets/favicon.png' | relative_url }}" rel="icon" type="image/png"/>
+    <link href="{{ '/assets/style.css' | relative_url }}" rel="stylesheet"/>
+    <link href="{{ '/assets/motion.css' | relative_url }}" rel="stylesheet"/>
+</head>
+<body><a class="skip" href="#conteudo">Ir para o conteúdo</a>
+{% include header.html %}
+<main id="conteudo">
+<section class="page-hero wrap">
+<p class="eyebrow">Contato / Mensagem enviada</p>
+<h1 class="page-hero__title">Recebemos sua <em class="accent-serif">mensagem.</em></h1>
+<div class="page-hero__aside">
+<p>Vamos ler o que você contou e responder {{ site.formulario.prazo_resposta }}, pelo e-mail informado. Se não encontrar a resposta, confira a caixa de spam ou de promoções.</p>
+<div class="lobo-cta-pair">
+<a class="btn btn--outline" href="{{ '/' | relative_url }}">Voltar ao início</a>
+<a class="btn btn--whatsapp" data-whatsapp-link="" href="https://wa.me/{{ site.contato.whatsapp }}" rel="noopener noreferrer" target="_blank">Falar agora pelo WhatsApp</a>
+</div>
+</div>
+</section>
+<section class="dark-block offer-flow">
+<div class="wrap">
+<p class="eyebrow">O que acontece agora</p>
+<h2 class="statement">Antes de qualquer proposta, <em class="accent-serif">uma conversa.</em></h2>
+<div class="split-list">
+<div>
+<p class="body">Enquanto isso, se quiser chegar à conversa com mais clareza sobre investimento, veja o que define o preço de uma consultoria de dados e como comparar propostas.</p>
+<div class="lobo-cta-pair lobo-cta-pair--spaced"><a class="btn btn--outline" href="{{ '/artigos/quanto-custa-consultoria-de-dados/index.html' | relative_url }}">Ler o guia de custos</a></div>
+</div>
+<div class="number-list">
+<div class="number-list__item"><span class="n">01</span>
+<div>
+<h3>Leitura do seu contexto</h3>
+<p>Lemos sua mensagem e, se faltar alguma informação, perguntamos por e-mail.</p>
+</div>
+</div>
+<div class="number-list__item"><span class="n">02</span>
+<div>
+<h3>Primeira conversa</h3>
+<p>Combinamos um horário para a primeira conversa, que é gratuita.</p>
+</div>
+</div>
+<div class="number-list__item"><span class="n">03</span>
+<div>
+<h3>Próximo passo claro</h3>
+<p>Ouvimos o que está acontecendo e dizemos com franqueza se e como podemos ajudar.</p>
+</div>
+</div>
+<div class="number-list__item"><span class="n">04</span>
+<div>
+<h3>Proposta por escrito</h3>
+<p>Se fizer sentido seguir, enviamos uma proposta com escopo, etapas e preço definidos antes do início.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer footer--contact-compact" id="rodape">
+<div class="footer__bar wrap">
+<ul class="footer__links">
+<li><a class="micro" href="{{ '/' | relative_url }}">Início</a></li>
+<li><a class="micro" href="{{ '/servicos/index.html' | relative_url }}">Serviços</a></li>
+<li><a class="micro" href="{{ '/sobre/index.html' | relative_url }}">Sobre</a></li>
+<li><a class="micro" href="{{ '/contato/index.html' | relative_url }}">Contato</a></li>
+</ul><span class="footer__legal">© 2026 Lobo Analytics &amp; Business</span><a class="micro" href="#top">Voltar ao topo</a></div>
+<p aria-hidden="true" class="footer__name">Lobo.</p>
+</footer>
+<script defer="" src="{{ '/assets/script.js' | relative_url }}"></script>
+<script defer="" src="{{ '/assets/motion.js' | relative_url }}"></script><script defer="" src="{{ '/assets/contact.js' | relative_url }}"></script></body>
+</html>

@@ -2604,6 +2604,7 @@ body {
 .lobo-cta-pair {display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
 .lobo-cta-pair .btn--outline {border-color:#102631;color:#102631;}
 .dark-block .lobo-cta-pair .btn--outline {border-color:#f2eee7;color:#f2eee7;}
+.lobo-cta-pair--spaced {margin-top:24px;}
 
 
 /* Contato — uma chamada principal, fotografia no lugar do segundo título,

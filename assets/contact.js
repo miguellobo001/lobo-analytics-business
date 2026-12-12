@@ -96,6 +96,8 @@
       const result = await response.json();
       if (!result.ok) throw new Error(result.erro || 'falha');
       form.reset();
+      // Página de obrigado: confirmação clara e ponto de medição de conversões.
+      if (form.dataset.obrigado) { window.location.assign(form.dataset.obrigado); return; }
       setStatus('Recebemos sua mensagem.' + (prazo ? ' Respondemos ' + prazo + ' pelo e-mail informado.' : ' Vamos responder pelo e-mail informado.'), 'ok');
     } catch (error) {
       setStatus('Não conseguimos enviar agora. Tente de novo em instantes ou use o botão "Enviar pelo WhatsApp".', 'erro');

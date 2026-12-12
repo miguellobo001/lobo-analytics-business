@@ -15,6 +15,8 @@ Este arquivo é a fonte única de instruções para qualquer agente (Claude Code
 - `_config.yml` impede a publicação de documentos `.md`, `docs/`, `tests/` e arquivos do Ruby. Arquivo novo que não deva ser público precisa entrar em `exclude`.
 - Página nova: comece com o front matter e `{% include header.html %}`, e acrescente-a ao `sitemap.xml`. Links internos novos no formato `/pasta/index.html`, o mesmo dos canonicals.
 - Abrir o `.html` direto no navegador não funciona mais. Use a pré-visualização.
+- `/obrigado/` é a página de confirmação do formulário e o ponto de medição de conversões (futuro Google Ads: "URL contém /obrigado/"). Ela tem `noindex`, fica fora do `sitemap.xml` e não deve ser linkada no menu nem em outras páginas, para contar só quem enviou o formulário.
+- Tags de anúncio ou de analytics só com aviso de consentimento de cookies (LGPD) e sem enviar dados pessoais.
 
 ### Pré-visualização e testes
 Requer Ruby 3.3 (`brew install ruby@3.3`); as gems ficam em `vendor/bundle`, fora do git.

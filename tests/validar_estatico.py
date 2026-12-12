@@ -54,8 +54,8 @@ def main() -> int:
     problems: list[str] = []
     checked = 0
 
-    if len(pages) != 11:
-        problems.append(f"Esperadas 11 páginas HTML; encontradas {len(pages)}.")
+    if len(pages) != 12:
+        problems.append(f"Esperadas 12 páginas HTML; encontradas {len(pages)}.")
 
     for html in pages:
         source = html.read_text(encoding="utf-8")

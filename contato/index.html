@@ -135,7 +135,7 @@
 {%- assign envio_direto = site.formulario.endereco | size | at_least: 0 -%}
 {% if envio_direto > 0 %}<p class="lobo-form__intro">Preencha os campos abaixo e envie. Se preferir, mande as mesmas informações pelo WhatsApp.</p>
 {% else %}<p class="lobo-form__intro">Preencha os campos abaixo. Ao final, você escolhe se prefere enviar a mensagem por e-mail ou WhatsApp.</p>
-{% endif %}<form class="lobo-form__fields" data-endpoint="{{ site.formulario.endereco }}" data-prazo="{{ site.formulario.prazo_resposta }}" id="lobo-contact-form">
+{% endif %}<form class="lobo-form__fields" data-endpoint="{{ site.formulario.endereco }}" data-obrigado="{{ '/obrigado/index.html' | relative_url }}" data-prazo="{{ site.formulario.prazo_resposta }}" id="lobo-contact-form">
 <div aria-hidden="true" class="lobo-form__armadilha"><label>Deixe este campo em branco<input autocomplete="off" name="site" tabindex="-1" type="text"/></label></div>
 <div class="lobo-form__row">
 <label>Seu nome <span aria-hidden="true">*</span><input autocomplete="name" maxlength="100" name="nome" placeholder="Como podemos chamar você?" required="" type="text"/></label>
