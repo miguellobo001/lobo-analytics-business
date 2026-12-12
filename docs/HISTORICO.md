@@ -37,6 +37,14 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 
 ## Histórico
 
+### 12/12/2026 — Rodapé: espaçamento uniforme e fluido
+- **Feito:**
+  - Coluna Navegação, coluna Serviços, divisor e "Lobo" ficam numa fileira centralizada com **o mesmo vão entre todos**.
+  - O vão (`--footer-gap: clamp(32px, 6vw, 140px)`) e o tamanho do "Lobo" (`clamp(88px, 10vw, 220px)`) crescem de forma contínua com a largura da tela.
+  - Abaixo de 700 px, a fileira empilha: links, divisor horizontal e "Lobo".
+- **Motivo (Miguel):** queria um espaçamento uniforme que aumentasse suavemente com a página, e não metades fixas com vãos desiguais. Substitui a composição em metades da entrega anterior.
+- **Verificação:** vão medido de 46 px (768) a 115 px (1920) e 140 px (limite, 2560), igual entre todos os elementos; fileira centralizada; nada transborda de 320 a 2560 px; build e teste estático passaram.
+
 ### 12/12/2026 — Rodapé: uma composição para todas as telas, com divisor
 - **Feito:** o rodapé passou a ter uma composição só:
   - duas metades iguais separadas por um **divisor** (pedido do Miguel), com os links centralizados na metade esquerda e o "Lobo" centralizado na direita;
