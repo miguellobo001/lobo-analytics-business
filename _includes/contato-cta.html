@@ -1,0 +1,17 @@
+{%- comment -%}
+  Destaque de contato: última seção do <main>, logo antes do rodapé.
+  Não faz parte do rodapé. Uso:
+    {% include contato-cta.html titulo='Conte-nos <em class="accent-serif">o que está acontecendo.</em>' texto='Descreva o problema…' %}
+  Páginas de contato e obrigado não usam este destaque.
+  Estilos: regras .cta-contato* em assets/style.css.
+{%- endcomment -%}
+<section aria-labelledby="cta-contato-titulo" class="cta-contato">
+<div class="wrap">
+<div class="cta-contato__meta eyebrow"><span>Contato / Lobo Analytics &amp; Business</span><span>{{ site.contato.local }}</span></div>
+<h2 class="cta-contato__title" id="cta-contato-titulo">{{ include.titulo }}</h2>
+<div class="cta-contato__reach">
+<p>{{ include.texto }}</p>
+<div class="cta-contato__actions"><a class="btn btn--cta-project" href="{{ '/contato/' | relative_url }}">Converse sobre seu projeto</a><a class="btn btn--whatsapp" data-whatsapp-link="" href="https://wa.me/{{ site.contato.whatsapp }}" rel="noopener noreferrer" target="_blank">WhatsApp</a></div>
+</div>
+</div>
+</section>

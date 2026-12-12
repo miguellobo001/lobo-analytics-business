@@ -10,7 +10,8 @@ Este arquivo é a fonte única de instruções para qualquer agente (Claude Code
 
 ### Como o site é montado
 - Cada página continua em `<pasta>/index.html`, com HTML próprio. As páginas começam com front matter (`---`) e chamam partes compartilhadas com `{% include ... %}`.
-- **Rodapé:** `_includes/footer.html` (links do `_data/menu.yml`; o título e o texto do convite ao contato vão como parâmetros do include em cada página).
+- **Rodapé:** `_includes/footer.html` (sem parâmetros; links do `_data/menu.yml`).
+- **Destaque de contato:** `_includes/contato-cta.html`, a última seção do `<main>`, logo antes do rodapé. **Não faz parte do rodapé.** Cada página passa título e texto: `{% include contato-cta.html titulo='…' texto='…' %}`. Contato e obrigado não o usam.
 - **Cabeçalho e menu:** `_includes/header.html`. Itens do menu em `_data/menu.yml`; telefone, WhatsApp e textos do painel em `contato`, no `_config.yml`. Nunca edite o menu dentro das páginas.
 - **Estilos e comportamento:** `assets/style.css` (bloco "Cabeçalho e menu" no fim) e `assets/script.js` valem para todas as páginas.
 - `_config.yml` impede a publicação de documentos `.md`, `docs/`, `tests/` e arquivos do Ruby. Arquivo novo que não deva ser público precisa entrar em `exclude`.

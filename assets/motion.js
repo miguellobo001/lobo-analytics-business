@@ -15,8 +15,8 @@
   const selectors = [
     '.studio__statement', '.studio__body', '.metric-strip',
     '.services__intro', '.service-card', '.process__intro', '.process__item',
-    '.featured__head', '.gallery__card', '.footer__meta', '.footer__title',
-    '.footer__reach', '.page-hero__title', '.page-hero__aside',
+    '.featured__head', '.gallery__card', '.cta-contato__meta', '.cta-contato__title',
+    '.cta-contato__reach', '.page-hero__title', '.page-hero__aside',
     '.dark-block .statement', '.dark-block .body', '.dark-block .number-list__item',
     '.light-block .statement', '.light-block .feature-row', '.special-card',
     '.approach-band', '.value-item', '.service-link', '.project-mosaic__tile',

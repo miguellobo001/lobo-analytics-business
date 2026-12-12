@@ -37,6 +37,19 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 
 ## Histórico
 
+### 12/12/2026 — Rodapé: ajustes e destaque de contato separado
+- **Feito:**
+  - Saíram o botão "Voltar ao topo" e as linhas de descrição, local e WhatsApp do rodapé; ficou só "© 2026 Lobo Analytics & Business", centralizado e sem divisória.
+  - Os links passaram a ocupar a metade esquerda, em duas colunas iguais, e o "Lobo" ficou centralizado na metade direita.
+  - O destaque de contato saiu do rodapé e virou o componente `_includes/contato-cta.html` (classes `.cta-contato__*`), como última seção do `<main>`.
+- **Decisões:**
+  - **O destaque de contato é um elemento de contato, não rodapé** (definição do Miguel). Ficando dentro do `<main>`, ele também é considerado pelo cabeçalho na troca de cor sobre fundo escuro.
+  - O rodapé ficou sem parâmetros: `{% include footer.html %}` em todas as páginas.
+  - As regras antigas de espaçamento do `.footer`, que na prática espaçavam o convite, foram removidas, e não sobrescritas. O espaçamento do destaque fica em `.cta-contato`, e o do rodapé, no bloco "Rodapé".
+  - `motion.js` passou a animar `.cta-contato__*` no lugar das classes antigas.
+- **Correções na revisão visual:** uma faixa clara entre o destaque e o rodapé (margem escapando da seção, resolvido com `display: flow-root`) e o copyright fora do centro.
+- **Verificação:** build e teste estático passaram; copyright centralizado medido em 1440 e 390 px; nenhum espaço entre o destaque e o rodapé; prints em 1440, 1024, 390 e 320 px.
+
 ### 12/12/2026 — Rodapé compartilhado e novo layout
 - **Feito:** o rodapé saiu das 11 páginas e foi para `_includes/footer.html`. A parte de baixo ganhou um layout novo:
   - links em colunas verticais ("Navegação" e "Serviços"), puxados do `_data/menu.yml`, os mesmos do menu;
