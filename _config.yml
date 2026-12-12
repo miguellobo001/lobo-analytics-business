@@ -1,0 +1,26 @@
+# Configuração do Jekyll usada pelo GitHub Pages.
+# As URLs do site não mudam: cada página continua em <pasta>/index.html.
+
+title: Lobo Analytics & Business
+lang: pt-BR
+url: "https://www.loboanalytics.com.br"
+baseurl: ""
+
+# O site tem HTML e CSS próprios; não usar o tema padrão do GitHub Pages.
+theme: null
+
+# Canais de contato exibidos no cabeçalho e no menu.
+contato:
+  whatsapp: "5561992198031"
+  telefone: "(61) 99219-8031"
+  local: "Brasília – DF · Atendimento em todo o Brasil"
+  slogan: "O resultado começa agora."
+
+# Documentos internos, testes e ferramentas não são publicados.
+exclude:
+  - "*.md"
+  - docs/
+  - tests/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

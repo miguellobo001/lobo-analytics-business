@@ -1,0 +1,24 @@
+# Itens do menu principal, na ordem em que aparecem.
+# Usado por _includes/header.html no cabeçalho (computador) e no painel (celular).
+# Endereços a partir da raiz do site, no mesmo formato dos canonicals.
+
+- titulo: Serviços
+  url: /servicos/index.html
+  subitens:
+    - titulo: Diagnóstico Empresarial
+      url: /servicos/diagnostico-empresarial/index.html
+    - titulo: Projetos de Transformação
+      url: /servicos/projetos-de-transformacao/index.html
+    - titulo: Acompanhamento Estratégico
+      url: /servicos/acompanhamento-estrategico/index.html
+    - titulo: Consultoria de Dados
+      url: /servicos/consultoria-de-dados/index.html
+
+- titulo: Conteúdos
+  url: /artigos/quanto-custa-consultoria-de-dados/index.html
+
+- titulo: Sobre a Lobo
+  url: /sobre/index.html
+
+- titulo: Contato
+  url: /contato/index.html

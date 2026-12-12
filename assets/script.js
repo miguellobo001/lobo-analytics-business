@@ -41,25 +41,43 @@
     requestNavUpdate();
   }
 
+  /* Menu do celular e tablet: abre o painel, leva o foco para dentro,
+     mantém o Tab no painel enquanto aberto e devolve o foco ao fechar. */
   const toggle = document.querySelector('[data-menu-toggle]');
   const panel = document.querySelector('.menu-panel');
+  const toggleLabel = toggle?.querySelector('.menu-btn__label');
+  const isOpen = () => document.body.classList.contains('menu-open');
 
-  function setMenu(open) {
+  function setMenu(open, {returnFocus = true} = {}) {
+    if (!toggle || !panel || open === isOpen()) return;
     document.body.classList.toggle('menu-open', open);
-    toggle?.setAttribute('aria-expanded', String(open));
-    panel?.setAttribute('aria-hidden', String(!open));
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.setAttribute('aria-hidden', String(!open));
+    if (toggleLabel) toggleLabel.textContent = open ? 'Fechar' : 'Menu';
+    if (open) requestAnimationFrame(() => panel.querySelector('a[href]')?.focus());
+    else if (returnFocus) toggle.focus();
   }
 
-  toggle?.addEventListener('click', () => {
-    setMenu(!document.body.classList.contains('menu-open'));
-  });
+  toggle?.addEventListener('click', () => setMenu(!isOpen()));
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenu(false);
+    if (!isOpen()) return;
+    if (event.key === 'Escape') { setMenu(false); return; }
+    if (event.key !== 'Tab') return;
+    const items = [toggle, ...panel.querySelectorAll('a[href]')];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   });
 
   panel?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMenu(false));
+    link.addEventListener('click', () => setMenu(false, {returnFocus: false}));
+  });
+
+  // Ao alargar a janela até o layout de computador, o painel deixa de existir.
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+    if (event.matches) setMenu(false, {returnFocus: false});
   });
 
   // O formulário não envia dados: apenas prepara uma mensagem para copiar.

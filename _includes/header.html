@@ -1,0 +1,56 @@
+{%- comment -%}
+  Cabeçalho e menu de todas as páginas. Uso: {% include header.html %}
+  - Itens do menu: _data/menu.yml
+  - Telefone, WhatsApp e textos do rodapé do painel: "contato" em _config.yml
+  - Estilos: bloco "Cabeçalho e menu" no fim de assets/style.css
+  - Comportamento do painel: assets/script.js
+  A página atual recebe aria-current="page"; o item-pai de uma subpágina, aria-current="true".
+{%- endcomment -%}
+{%- assign pagina = page.url | replace: '/index.html', '/' -%}
+{%- assign whatsapp = 'https://wa.me/' | append: site.contato.whatsapp -%}
+<header class="nav nav--adaptive" id="top"><a aria-label="Lobo Analytics &amp; Business — Início" class="nav__brand" href="{{ '/' | relative_url }}"><img alt="" class="nav__mark" decoding="async" height="44" src="{{ '/assets/logo-simbolo-oficial.png' | relative_url }}" width="44"/><span>Lobo <span>Analytics &amp; Business</span></span></a>
+<nav aria-label="Menu principal" class="nav__primary">
+<ul class="nav__links">
+{%- for item in site.data.menu %}
+{%- assign alvo = item.url | replace: '/index.html', '/' -%}
+{%- assign inicio = pagina | slice: 0, alvo.size -%}
+{%- capture atual %}{% if pagina == alvo %} aria-current="page"{% elsif item.subitens and inicio == alvo %} aria-current="true"{% endif %}{% endcapture %}
+<li><a href="{{ item.url | relative_url }}"{{ atual }}>{{ item.titulo }}</a>
+{%- if item.subitens %}
+<ul class="nav__sub">
+{%- for sub in item.subitens %}
+{%- assign alvo_sub = sub.url | replace: '/index.html', '/' %}
+<li><a href="{{ sub.url | relative_url }}"{% if pagina == alvo_sub %} aria-current="page"{% endif %}>{{ sub.titulo }}</a></li>
+{%- endfor %}
+</ul>
+{%- endif -%}
+</li>
+{%- endfor %}
+</ul>
+</nav>
+<div class="nav__right">
+<div class="nav__contact"><a aria-label="Conversar com a Lobo no WhatsApp" class="btn btn--sm btn--whatsapp" data-whatsapp-link="" href="{{ whatsapp }}" rel="noopener noreferrer" target="_blank">WhatsApp</a></div><button aria-controls="menu" aria-expanded="false" class="menu-btn" data-menu-toggle="" type="button"><span class="menu-btn__label">Menu</span> <span aria-hidden="true" class="menu-lines"><i></i><i></i><i></i></span></button></div>
+</header>
+<nav aria-hidden="true" aria-label="Menu principal" class="menu-panel" id="menu">
+<ul class="menu-panel__list">
+{%- for item in site.data.menu %}
+{%- assign alvo = item.url | replace: '/index.html', '/' %}
+<li><a href="{{ item.url | relative_url }}"{% if pagina == alvo %} aria-current="page"{% endif %}>{{ item.titulo }}</a>
+{%- if item.subitens %}
+<ul class="menu-panel__sub">
+{%- for sub in item.subitens %}
+{%- assign alvo_sub = sub.url | replace: '/index.html', '/' %}
+<li><a href="{{ sub.url | relative_url }}"{% if pagina == alvo_sub %} aria-current="page"{% endif %}>{{ sub.titulo }}</a></li>
+{%- endfor %}
+</ul>
+{%- endif -%}
+</li>
+{%- endfor %}
+</ul>
+<div class="menu-panel__meta">
+<a class="btn btn--whatsapp" data-whatsapp-link="" href="{{ whatsapp }}" rel="noopener noreferrer" target="_blank">Conversar no WhatsApp</a>
+<p>{{ site.contato.telefone }}</p>
+<p>{{ site.contato.local }}</p>
+<p>{{ site.contato.slogan }}</p>
+</div>
+</nav>

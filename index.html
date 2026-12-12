@@ -1,3 +1,6 @@
+---
+# Página processada pelo Jekyll: o cabeçalho vem de _includes/header.html
+---
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -74,14 +77,7 @@
 </head>
 
 <body><a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header class="nav nav--adaptive" id="top"><a aria-label="Lobo Analytics &amp; Business — Início" class="nav__brand" href="index.html"><img alt="" class="nav__mark" decoding="async" height="44" src="assets/logo-simbolo-oficial.png" width="44"/><span>Lobo <span style="font-weight:400">Analytics &amp; Business</span></span></a>
-<div class="nav__right">
-<div class="nav__contact"><a aria-label="Conversar com a Lobo no WhatsApp" class="btn btn--sm btn--whatsapp" data-whatsapp-link="" href="https://wa.me/5561992198031" rel="noopener noreferrer" target="_blank">WhatsApp</a></div><button aria-controls="menu" aria-expanded="false" class="menu-btn" data-menu-toggle="" type="button">Menu <span aria-hidden="true" class="menu-lines"><i></i><i></i><i></i></span></button></div>
-</header>
-<nav aria-hidden="true" aria-label="Menu principal" class="menu-panel" id="menu">
-<div class="menu-panel__list"><a href="index.html">Início</a><a href="servicos/index.html">Serviços</a><a href="sobre/index.html">Sobre a Lobo</a><a href="contato/index.html">Contato</a><a data-whatsapp-link="" href="https://wa.me/5561992198031" rel="noopener noreferrer" target="_blank">WhatsApp</a></div>
-<div class="menu-panel__meta"><span>O resultado começa agora.</span></div>
-</nav>
+{% include header.html %}
 <main id="conteudo">
 <section aria-labelledby="hero-title" class="hero">
 <div class="hero__intro wrap">

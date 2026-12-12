@@ -1,8 +1,11 @@
-"""Verificações estáticas da estrutura do site (sem instalar dependências Python).
+"""Verificações estáticas do site montado pelo Jekyll (sem dependências Python).
 
-Execute a partir da raiz do projeto:
-    python tests/validar_estatico.py
+Monte o site e execute a partir da raiz do projeto:
+    bundle exec jekyll build
+    python3 tests/validar_estatico.py
 
+Valida a pasta _site/ (o que o GitHub Pages publica), não os arquivos-fonte,
+porque o cabeçalho das páginas vem de _includes/header.html.
 O script não edita arquivos nem publica conteúdo.
 """
 from __future__ import annotations
@@ -15,7 +18,9 @@ import shutil
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+PROJECT = Path(__file__).resolve().parents[1]
+ROOT = PROJECT / "_site"
+LIQUID = re.compile(r"\{\{|\{%")
 
 
 class ResourceParser(HTMLParser):
@@ -40,6 +45,10 @@ class ResourceParser(HTMLParser):
 
 
 def main() -> int:
+    if not ROOT.is_dir():
+        print("ERRO: pasta _site/ não encontrada. Rode antes: bundle exec jekyll build", file=sys.stderr)
+        return 1
+
     pages = sorted(ROOT.rglob("*.html"))
     scripts = sorted((ROOT / "assets").glob("*.js"))
     problems: list[str] = []
@@ -49,8 +58,11 @@ def main() -> int:
         problems.append(f"Esperadas 11 páginas HTML; encontradas {len(pages)}.")
 
     for html in pages:
+        source = html.read_text(encoding="utf-8")
+        if LIQUID.search(source):
+            problems.append(f"Código Liquid não processado: {html.relative_to(ROOT)}")
         parser = ResourceParser()
-        parser.feed(html.read_text(encoding="utf-8"))
+        parser.feed(source)
         for fragment in parser.internal_anchors:
             if fragment and fragment not in parser.ids:
                 problems.append(f"Âncora inexistente: {html.relative_to(ROOT)}#{fragment}")
@@ -61,7 +73,9 @@ def main() -> int:
                 continue
             if not url.path:
                 continue
-            target = (html.parent / unquote(url.path)).resolve()
+            # Endereços que começam com "/" partem da raiz do site.
+            base = ROOT if url.path.startswith("/") else html.parent
+            target = (base / unquote(url.path).lstrip("/")).resolve()
             # URLs relativas apontando para uma pasta são válidas quando contêm index.html.
             if target.is_dir():
                 target = target / "index.html"

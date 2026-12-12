@@ -29,5 +29,5 @@ Leia `AGENTS.md` e `docs/CONTEXTO-LOBO.md`.
 ## Verificação
 - Testar em 320, 360, 390, 768, 1024 e 1440 px, com imagens efetivamente carregadas.
 - Conferir links, menu, simulador, artigo e formulário (sem envio real).
-- Rodar `python3 tests/validar_estatico.py`.
+- Rodar `bundle exec jekyll build && python3 tests/validar_estatico.py`.
 - Não alegar testes não realizados; registrar limitações.
