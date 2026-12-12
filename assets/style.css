@@ -3313,7 +3313,6 @@ body.menu-open { overflow: hidden; }
    ===================================================================== */
 .footer { padding: 0 0 clamp(16px, 1.6vw, 22px); }
 .footer__base {
-  border-top: 1px solid rgba(242,238,231,.3);
   padding-top: clamp(28px, 2.6vw, 40px);
 }
 .footer__inner {

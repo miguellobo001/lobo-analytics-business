@@ -37,6 +37,10 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 
 ## Histórico
 
+### 12/12/2026 — Rodapé: sem a linha divisória do topo (experimento)
+- **Feito:** removida a linha horizontal no topo do rodapé, entre o destaque de contato e os links. O destaque e o rodapé passam a formar um bloco escuro contínuo; o divisor entre os links e o "Lobo" continua.
+- **Status:** experimento pedido pelo Miguel, em commit separado para facilitar a volta (`git revert`).
+
 ### 12/12/2026 — Rodapé: volta à composição em metades com divisor
 - **Decisão (Miguel):** a versão com espaçamento uniforme e fluido (fileira centralizada, vão crescendo com a tela, commit `a86240f`) ficou pior que a anterior. Voltamos à composição em duas metades iguais com divisor (commit `2f76f45`): links centralizados à esquerda, "Lobo" centralizado à direita, empilhando abaixo de 900 px.
 - **Como:** `git revert a86240f`, mantendo no histórico do git a versão testada e descartada.
