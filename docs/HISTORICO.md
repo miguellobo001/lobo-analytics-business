@@ -37,6 +37,14 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 
 ## Histórico
 
+### 12/12/2026 — Rodapé: uma composição para todas as telas, com divisor
+- **Feito:** o rodapé passou a ter uma composição só:
+  - duas metades iguais separadas por um **divisor** (pedido do Miguel), com os links centralizados na metade esquerda e o "Lobo" centralizado na direita;
+  - abaixo de 900 px, as metades empilham com a mesma lógica: links, divisor horizontal e "Lobo".
+  - Substitui o bloco de 1120 px da entrega anterior.
+- **Motivo:** ao testar em tamanhos diferentes, o rodapé parecia outro em cada faixa de tela (bloco centralizado no computador, tudo centralizado no celular, margens diferentes).
+- **Verificação:** medido em 2560, 1920, 1440, 1024, 901, 900, 768, 390 e 320 px, sem nenhum elemento transbordando; build e teste estático passaram.
+
 ### 12/12/2026 — Rodapé: espaçamentos e telas largas; regra de espaçamento no design
 - **Feito:**
   - O conteúdo do rodapé passou para um bloco de até 1120 px, centralizado, com as colunas de links à esquerda e o "Lobo" à direita. A linha divisória continua na largura do site.

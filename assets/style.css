@@ -3305,9 +3305,10 @@ body.menu-open { overflow: hidden; }
 
 /* =====================================================================
    Rodapé — _includes/footer.html (dez/2026).
-   A linha divisória ocupa a largura do site; o conteúdo fica num bloco de
-   largura máxima, centralizado, para não se espalhar em telas largas:
-   colunas de links à esquerda, a marca "Lobo" à direita, copyright no fim.
+   Uma composição em todas as larguras: duas metades iguais separadas por
+   um divisor. Links centralizados na metade esquerda, a marca "Lobo"
+   centralizada na direita. Abaixo de 900 px as metades empilham (links,
+   divisor horizontal, marca), com a mesma lógica. Copyright centralizado.
    Ajuste aqui; não sobrescreva em outro lugar.
    ===================================================================== */
 .footer { padding: 0 0 clamp(16px, 1.6vw, 22px); }
@@ -3316,15 +3317,26 @@ body.menu-open { overflow: hidden; }
   padding-top: clamp(28px, 2.6vw, 40px);
 }
 .footer__inner {
-  max-width: 1120px;
-  margin-inline: auto;
   display: grid;
-  grid-template-columns: auto auto;
-  justify-content: space-between;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
   align-items: center;
-  gap: 40px clamp(40px, 6vw, 96px);
+  gap: 32px clamp(32px, 5vw, 80px);
 }
-.footer__nav { display: flex; align-self: start; gap: 32px clamp(48px, 6vw, 96px); }
+/* Divisor entre os links e a marca. */
+.footer__inner::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  background: rgba(242,238,231,.22);
+}
+.footer__nav {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  display: flex;
+  gap: 32px clamp(32px, 4vw, 72px);
+}
 .footer__heading {
   margin: 0 0 14px;
   font-family: "Courier New", monospace;
@@ -3339,15 +3351,18 @@ body.menu-open { overflow: hidden; }
 .footer__nav a:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
 
 .footer__mark {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: center;
   margin: 0;
-  font-size: clamp(96px, 12vw, 190px);
+  font-size: clamp(88px, 11vw, 190px);
   font-weight: 700;
   line-height: .76;
   letter-spacing: -.095em;
   white-space: nowrap;
   color: var(--paper);
   /* O espaçamento negativo também vale após a última letra; compensa para
-     a palavra terminar onde termina a caixa. */
+     a palavra ficar de fato centralizada. */
   padding-right: .095em;
 }
 
@@ -3359,13 +3374,13 @@ body.menu-open { overflow: hidden; }
   color: #c3d1d4;
 }
 
-/* Tablet: as duas colunas lado a lado e a marca centralizada abaixo. */
+/* Sem espaço para as duas metades lado a lado: empilha, mesma lógica. */
 @media (max-width: 900px) {
-  .footer__inner { grid-template-columns: 1fr; }
-  .footer__nav { justify-self: center; }
-  .footer__mark { justify-self: center; font-size: clamp(96px, 22vw, 170px); }
+  .footer__inner { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .footer__inner::before { grid-column: 1; grid-row: 2; height: 1px; }
+  .footer__nav { grid-column: 1; grid-row: 1; }
+  .footer__mark { grid-column: 1; grid-row: 3; font-size: clamp(88px, 24vw, 170px); }
 }
-@media (max-width: 730px) {
-  .footer__nav { gap: 28px 32px; }
-  .footer__mark { font-size: clamp(88px, 28vw, 150px); }
+@media (max-width: 400px) {
+  .footer__nav { gap: 28px; }
 }
