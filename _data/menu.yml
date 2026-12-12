@@ -3,22 +3,22 @@
 # Endereços a partir da raiz do site, no mesmo formato dos canonicals.
 
 - titulo: Serviços
-  url: /servicos/index.html
+  url: /servicos/
   subitens:
     - titulo: Diagnóstico Empresarial
-      url: /servicos/diagnostico-empresarial/index.html
+      url: /servicos/diagnostico-empresarial/
     - titulo: Projetos de Transformação
-      url: /servicos/projetos-de-transformacao/index.html
+      url: /servicos/projetos-de-transformacao/
     - titulo: Acompanhamento Estratégico
-      url: /servicos/acompanhamento-estrategico/index.html
+      url: /servicos/acompanhamento-estrategico/
     - titulo: Consultoria de Dados
-      url: /servicos/consultoria-de-dados/index.html
+      url: /servicos/consultoria-de-dados/
 
 - titulo: Conteúdos
-  url: /artigos/quanto-custa-consultoria-de-dados/index.html
+  url: /artigos/quanto-custa-consultoria-de-dados/
 
 - titulo: Sobre a Lobo
-  url: /sobre/index.html
+  url: /sobre/
 
 - titulo: Contato
-  url: /contato/index.html
+  url: /contato/

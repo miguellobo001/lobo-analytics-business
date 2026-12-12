@@ -13,7 +13,7 @@ Este arquivo é a fonte única de instruções para qualquer agente (Claude Code
 - **Cabeçalho e menu:** `_includes/header.html`. Itens do menu em `_data/menu.yml`; telefone, WhatsApp e textos do painel em `contato`, no `_config.yml`. Nunca edite o menu dentro das páginas.
 - **Estilos e comportamento:** `assets/style.css` (bloco "Cabeçalho e menu" no fim) e `assets/script.js` valem para todas as páginas.
 - `_config.yml` impede a publicação de documentos `.md`, `docs/`, `tests/` e arquivos do Ruby. Arquivo novo que não deva ser público precisa entrar em `exclude`.
-- Página nova: comece com o front matter e `{% include header.html %}`, e acrescente-a ao `sitemap.xml`. Links internos novos no formato `/pasta/index.html`, o mesmo dos canonicals.
+- Página nova: comece com o front matter e `{% include header.html %}`, e acrescente-a ao `sitemap.xml`. Links internos, canonicals e sitemap usam o endereço limpo `/pasta/` (sem `index.html`); os endereços antigos com `index.html` continuam abrindo a mesma página.
 - Abrir o `.html` direto no navegador não funciona mais. Use a pré-visualização.
 - `/obrigado/` é a página de confirmação do formulário e o ponto de medição de conversões (futuro Google Ads: "URL contém /obrigado/"). Ela tem `noindex`, fica fora do `sitemap.xml` e não deve ser linkada no menu nem em outras páginas, para contar só quem enviou o formulário.
 - Tags de anúncio ou de analytics só com aviso de consentimento de cookies (LGPD) e sem enviar dados pessoais.

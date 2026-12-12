@@ -11,7 +11,7 @@
     <!-- SEO principal -->
     <title>Contato | Consultoria Empresarial Lobo Analytics</title>
     <meta name="description" content="Converse com a Lobo Analytics sobre os desafios da sua empresa. Primeira conversa gratuita, em Brasília e com atendimento remoto em todo o Brasil."/>
-    <link rel="canonical" href="https://www.loboanalytics.com.br/contato/index.html"/>
+    <link rel="canonical" href="https://www.loboanalytics.com.br/contato/"/>
     <meta name="robots" content="index, follow"/>
 
     <!-- Open Graph -->
@@ -20,7 +20,7 @@
     <meta property="og:site_name" content="Lobo Analytics &amp; Business"/>
     <meta property="og:title" content="Contato | Consultoria Empresarial Lobo Analytics"/>
     <meta property="og:description" content="Converse com a Lobo Analytics sobre os desafios da sua empresa. Primeira conversa gratuita, em Brasília e com atendimento remoto em todo o Brasil."/>
-    <meta property="og:url" content="https://www.loboanalytics.com.br/contato/index.html"/>
+    <meta property="og:url" content="https://www.loboanalytics.com.br/contato/"/>
     <meta property="og:image" content="https://www.loboanalytics.com.br/assets/images/fundador-reuniao.webp"/>
     <meta property="og:image:width" content="1086"/>
     <meta property="og:image:height" content="1448"/>
@@ -67,8 +67,8 @@
         },
         {
             "@type": "ContactPage",
-            "@id": "https://www.loboanalytics.com.br/contato/index.html#webpage",
-            "url": "https://www.loboanalytics.com.br/contato/index.html",
+            "@id": "https://www.loboanalytics.com.br/contato/#webpage",
+            "url": "https://www.loboanalytics.com.br/contato/",
             "name": "Contato | Consultoria Empresarial Lobo Analytics",
             "description": "Converse com a Lobo Analytics sobre os desafios da sua empresa. Primeira conversa gratuita, em Brasília e com atendimento remoto em todo o Brasil.",
             "inLanguage": "pt-BR",
@@ -79,7 +79,7 @@
                 "@id": "https://www.loboanalytics.com.br/#organization"
             },
             "breadcrumb": {
-                "@id": "https://www.loboanalytics.com.br/contato/index.html#breadcrumb"
+                "@id": "https://www.loboanalytics.com.br/contato/#breadcrumb"
             },
             "primaryImageOfPage": {
                 "@type": "ImageObject",
@@ -91,7 +91,7 @@
         },
         {
             "@type": "BreadcrumbList",
-            "@id": "https://www.loboanalytics.com.br/contato/index.html#breadcrumb",
+            "@id": "https://www.loboanalytics.com.br/contato/#breadcrumb",
             "itemListElement": [
                 {
                     "@type": "ListItem",
@@ -103,7 +103,7 @@
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Contato",
-                    "item": "https://www.loboanalytics.com.br/contato/index.html"
+                    "item": "https://www.loboanalytics.com.br/contato/"
                 }
             ]
         }
@@ -135,7 +135,7 @@
 {%- assign envio_direto = site.formulario.endereco | size | at_least: 0 -%}
 {% if envio_direto > 0 %}<p class="lobo-form__intro">Preencha os campos abaixo e envie. Se preferir, mande as mesmas informações pelo WhatsApp.</p>
 {% else %}<p class="lobo-form__intro">Preencha os campos abaixo. Ao final, você escolhe se prefere enviar a mensagem por e-mail ou WhatsApp.</p>
-{% endif %}<form class="lobo-form__fields" data-endpoint="{{ site.formulario.endereco }}" data-obrigado="{{ '/obrigado/index.html' | relative_url }}" data-prazo="{{ site.formulario.prazo_resposta }}" id="lobo-contact-form">
+{% endif %}<form class="lobo-form__fields" data-endpoint="{{ site.formulario.endereco }}" data-obrigado="{{ '/obrigado/' | relative_url }}" data-prazo="{{ site.formulario.prazo_resposta }}" id="lobo-contact-form">
 <div aria-hidden="true" class="lobo-form__armadilha"><label>Deixe este campo em branco<input autocomplete="off" name="site" tabindex="-1" type="text"/></label></div>
 <div class="lobo-form__row">
 <label>Seu nome <span aria-hidden="true">*</span><input autocomplete="name" maxlength="100" name="nome" placeholder="Como podemos chamar você?" required="" type="text"/></label>
@@ -177,10 +177,10 @@
 <footer class="footer footer--contact-compact" id="rodape">
 <div class="footer__bar wrap">
 <ul class="footer__links">
-<li><a class="micro" href="../index.html">Início</a></li>
-<li><a class="micro" href="../servicos/index.html">Serviços</a></li>
-<li><a class="micro" href="../sobre/index.html">Sobre</a></li>
-<li><a class="micro" href="../contato/index.html">Contato</a></li>
+<li><a class="micro" href="/">Início</a></li>
+<li><a class="micro" href="/servicos/">Serviços</a></li>
+<li><a class="micro" href="/sobre/">Sobre</a></li>
+<li><a class="micro" href="/contato/">Contato</a></li>
 </ul><span class="footer__legal">© 2026 Lobo Analytics &amp; Business</span><a class="micro" href="#top">Voltar ao topo</a></div>
 <p aria-hidden="true" class="footer__name">Lobo.</p>
 </footer>

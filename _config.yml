@@ -1,5 +1,5 @@
 # Configuração do Jekyll usada pelo GitHub Pages.
-# As URLs do site não mudam: cada página continua em <pasta>/index.html.
+# Cada página fica em <pasta>/index.html e é publicada no endereço limpo /<pasta>/.
 
 title: Lobo Analytics & Business
 lang: pt-BR

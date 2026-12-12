@@ -14,10 +14,9 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 ### Site
 - [ ] **Rodapé compartilhado:** levar o rodapé para `_includes/footer.html`, como foi feito com o menu. Hoje ele é repetido nas páginas e ainda usa links relativos antigos (`../index.html`).
 - [ ] **Hero em 320 px:** a foto do hero da home termina cerca de 11 px antes da borda direita. Problema anterior às mudanças de dez/2026.
-- [ ] **Nova home:** redesign ainda não iniciado. A proposta de 12/12 (direção A, "Caderno de diagnóstico", com tabela comparativa de ofertas) foi descartada para trabalharmos etapa por etapa. Recomeçar pelo diagnóstico quando for a vez da home.
 - [ ] **Fotos reais do Miguel:** substituir os retratos gerados por IA (`assets/images/fundador-*.webp`) na home, no sobre e no contato. O Miguel ficou de enviar.
 - [ ] **Origem das imagens:** criar `docs/imagens.md` com origem e licença do hero (`lobo-hero-*.webp`) e das imagens demonstrativas.
-- [ ] **Validações de SEO pós-publicação** (registradas em `docs/arquivo/SEO_CONSULTORIA_DADOS.md`): conferir as páginas no PageSpeed, no Rich Results Test e no Schema Markup Validator, e a indexação no Search Console. `[CONFIRMAR: já foi feito?]`
+- [ ] **Validações de SEO pós-publicação** (registradas em `docs/arquivo/SEO_CONSULTORIA_DADOS.md`): conferir as páginas no PageSpeed, no Rich Results Test e no Schema Markup Validator, e a indexação no Search Console. Depois da mudança para endereços limpos (12/12), reenviar o `sitemap.xml` no Search Console. `[CONFIRMAR: já foi feito?]`
 - [ ] **Contatos duplicados no código:** o e-mail e o WhatsApp estão no `_config.yml` e também em `assets/contact.js`. Centralizar num lugar só para evitar divergência.
 
 ### Medição e anúncios
@@ -38,6 +37,18 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 ---
 
 ## Histórico
+
+### 12/12/2026 — Endereços limpos, sem `index.html`
+- **Feito:** links internos, menu (`_data/menu.yml`), rodapés, botões, canonicals, `og:url`, dados estruturados (JSON-LD), `sitemap.xml`, o redirecionamento do formulário e as páginas de redirecionamento antigas passaram de `/pasta/index.html` para `/pasta/`. Foram 190 referências em 12 páginas, no sitemap e no menu.
+- **Decisões:**
+  - Os arquivos continuam em `<pasta>/index.html`; muda só o endereço usado nos links. O GitHub Pages já entrega `/pasta/` (e redireciona `/pasta` para `/pasta/`).
+  - Os endereços antigos com `index.html` continuam funcionando, então não foi preciso criar redirecionamentos. O canonical indica ao Google o endereço oficial.
+  - Links internos passaram a ser a partir da raiz (`/contato/`) em vez de relativos (`../contato/index.html`).
+- **Verificação:** teste estático passou; os 9 endereços internos de página abrem com código 200 no site montado; a marcação da página atual no menu continua correta.
+- **Pendência atualizada:** reenviar o sitemap no Search Console (junto das validações de SEO).
+
+### 12/12/2026 — Nova home sai das pendências
+- **Decisão do Miguel:** a home será melhorada por partes (menu, formulário, rodapé, hero…), sem um redesign único. A tarefa "Nova home" foi retirada das Pendências; cada parte entra como tarefa própria.
 
 ### 12/12/2026 — Limpeza da documentação
 - **Feito:** os 8 documentos soltos na raiz (`ALTERACOES_CTA`, `CONTATO_CONFIGURACAO`, `DESIGN_UNIFICADO`, `MENU_FIXO`, `PREVIA_FOTOS_IA`, `RELATORIO_TECNICO`, `REVISAO_EDITORIAL`, `SEO_CONSULTORIA_DADOS`) e o README antigo foram movidos para `docs/arquivo/`, com índice em `docs/arquivo/LEIAME.md`. O `README.md` foi reescrito com o estado atual (Jekyll, onde fica cada coisa, como rodar e publicar).
