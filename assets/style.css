@@ -479,42 +479,6 @@ img {
   flex-wrap: wrap;
 }
 
-.footer__bar {
-  border-top: 1px solid #424747;
-  padding-top: 24px;
-  display: flex;
-  gap: 40px;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-
-.footer__links {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.footer__links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-.footer__legal {
-  font-size: 11px;
-}
-
-.footer__name {
-  line-height: .76;
-  letter-spacing: -.095em;
-  font-weight: 700;
-  text-align: center;
-  white-space: nowrap;
-  color: #f2eee7;
-}
-
 .page-hero__title {
   font-weight: 400;
   letter-spacing: -.075em;
@@ -866,10 +830,6 @@ img {
   .gallery {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
-
-  .footer__name {
-    font-size: 15vw;
-  }
 }
 
 @media (max-width:730px) {
@@ -948,10 +908,6 @@ img {
 
   .footer__actions {
     justify-content: flex-start;
-  }
-
-  .footer__name {
-    margin: 75px 0 -10px;
   }
 
   .page-hero__aside {
@@ -1351,11 +1307,6 @@ img {
   max-width: 490px;
 }
 
-.footer__name {
-  font-size: clamp(92px,16.7vw,270px);
-  margin: 70px 0 -10px;
-}
-
 .page-hero {
   padding: 58px 0 75px;
   min-height: auto;
@@ -1567,10 +1518,6 @@ img {
     font-size: 16px;
   }
 
-  .footer__name {
-    font-size: 15vw;
-  }
-
   .page-hero {
     min-height: 0;
   }
@@ -1730,10 +1677,6 @@ img {
 
   .footer__reach {
     margin-bottom: 46px;
-  }
-
-  .footer__name {
-    margin-top: 46px;
   }
 
   .page-hero {
@@ -1921,10 +1864,6 @@ img {
     margin-bottom: 40px;
   }
 
-  .footer__name {
-    margin-top: 39px;
-  }
-
   .page-hero {
     padding: 29px 0 41px;
   }
@@ -2080,27 +2019,6 @@ img {
 
   .project-types .statement {
     margin-bottom: 25px;
-  }
-}
-
-@media (max-width:730px) {
-  .footer__bar {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .footer__links {
-    margin-bottom: 3px;
-  }
-
-  .footer__legal {
-    display: block;
-  }
-
-  .footer__bar>.micro {
-    display: inline-block;
   }
 }
 
@@ -2331,24 +2249,12 @@ body {
   color: var(--paper);
 }
 
-.footer__bar {
-  border-top-color: rgba(242,238,231,.3);
-}
-
 .footer__meta {
-  color: #c3d1d4;
-}
-
-.footer__legal {
   color: #c3d1d4;
 }
 
 .metric-strip span {
   color: #c3d1d4;
-}
-
-.footer__links a:hover {
-  color: #e2c3a5;
 }
 
 ::selection {
@@ -2619,7 +2525,6 @@ body {
 }
 .lobo-contact-intro > p { margin-bottom: 18px; }
 .footer--contact-compact { padding-top: 38px; }
-.footer--contact-compact .footer__name { margin-top: 54px; }
 @media (max-width: 730px) {
   .lobo-contact-intro .contact-founder-photo {
     display: block;
@@ -2630,7 +2535,6 @@ body {
     object-position: center 32%;
   }
   .footer--contact-compact { padding-top: 30px; }
-  .footer--contact-compact .footer__name { margin-top: 34px; }
 }
 
 
@@ -2707,7 +2611,6 @@ body {
 
 /* Facilita identificar links de card sem usar setas. */
 .gallery__card:hover .gallery__label { text-decoration: underline; text-underline-offset: 4px; }
-.footer__bar > a[href="#top"] { padding: 8px 12px; border: 1px solid currentColor; border-radius: 2px; }
 
 @media (max-width: 730px) {
   .btn--editorial-link { width: auto; min-height: 44px; }
@@ -2727,7 +2630,6 @@ body {
 }
 .footer__title { margin-top: 24px; margin-bottom: 24px; }
 .footer__reach { margin-bottom: 32px; }
-.footer__name { margin-top: 32px; margin-bottom: 0; }
 .page-hero__title { margin-top: 22px; margin-bottom: 18px; }
 .approach-bands { padding: 38px 0 72px; }
 .approach-band { padding: 23px 0; }
@@ -2773,7 +2675,6 @@ body {
   .featured__actions { margin-bottom: 22px; }
   .footer { padding-top: 46px; padding-bottom: 14px; }
   .footer__title { margin-top: 23px; margin-bottom: 20px; }
-  .footer__name { margin-top: 35px; margin-bottom: 0; }
   .page-hero { padding-top: 25px; padding-bottom: 34px; }
   .dark-block, .light-block { padding-top: 44px; padding-bottom: 44px; }
   .method-integrated { padding-top: 46px; padding-bottom: 54px; }
@@ -3164,9 +3065,7 @@ main > .method-integrated { padding-block:var(--section-space); }
 .footer { padding-top:clamp(34px,4vw,54px); }
 .footer__title { margin-block:20px; }
 .footer__reach { margin-bottom:25px; }
-.footer__name { margin-top:24px; }
 .footer--contact-compact { padding-top:clamp(28px,3vw,42px); }
-.footer--contact-compact .footer__name { margin-top:24px; }
 .guide-article > .guide-chapter.light-block + .guide-chapter.light-block { border-top:1px solid var(--edge); }
 @media(min-width:1051px) {
   .page-hero.wrap > .eyebrow,.page-hero.wrap > .breadcrumb { margin-bottom:17px; }
@@ -3181,7 +3080,6 @@ main > .method-integrated { padding-block:var(--section-space); }
   .featured { padding-top:28px; }
   .footer__title { margin-block:18px; }
   .footer__reach { margin-bottom:22px; }
-  .footer__name { margin-top:25px; }
 }
 
 
@@ -3410,4 +3308,86 @@ body.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .nav, .nav__mark, .nav__sub, .nav__contact .btn--whatsapp,
   .menu-lines i, .menu-panel { transition: none; }
+}
+
+
+/* =====================================================================
+   Rodapé — base compartilhada (dez/2026). HTML em _includes/footer.html.
+   O convite ao contato (.footer__invite, __title, __reach, __actions)
+   mantém as regras anteriores; aqui fica a parte de baixo:
+   links em colunas verticais, a marca "Lobo" à direita e as informações
+   da empresa na última linha. Ajuste aqui; não sobrescreva em outro lugar.
+   ===================================================================== */
+.footer__base {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 80px);
+  border-top: 1px solid rgba(242,238,231,.3);
+  padding-top: clamp(28px, 3vw, 44px);
+}
+.footer__nav { display: flex; flex-wrap: wrap; gap: clamp(32px, 4vw, 72px); align-self: start; }
+.footer__heading {
+  margin: 0 0 14px;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #d7b493;
+}
+.footer__nav ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.footer__nav a { font-size: 15px; line-height: 1.35; color: var(--paper); text-underline-offset: 5px; }
+.footer__nav a:hover { color: #e2c3a5; text-decoration: underline; }
+
+.footer__mark {
+  margin: 0 0 -.12em;
+  justify-self: end;
+  font-size: clamp(96px, 17vw, 270px);
+  font-weight: 700;
+  line-height: .76;
+  letter-spacing: -.095em;
+  white-space: nowrap;
+  color: var(--paper);
+  /* O espaçamento negativo também vale após a última letra; compensa para
+     o "o" final não passar da margem direita. */
+  padding-right: .095em;
+}
+
+.footer__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: clamp(28px, 3vw, 44px);
+  padding-top: 20px;
+  border-top: 1px solid rgba(242,238,231,.18);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #c3d1d4;
+}
+.footer__about p { margin: 0; }
+.footer__about strong { color: var(--paper); font-weight: 600; }
+.footer__about a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.footer__about a:hover,
+.footer__top:hover { color: #e2c3a5; }
+.footer__top {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.footer__nav a:focus-visible,
+.footer__about a:focus-visible,
+.footer__top:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+@media (max-width: 730px) {
+  .footer__base { grid-template-columns: 1fr; gap: 36px; }
+  .footer__nav { gap: 28px 40px; }
+  .footer__mark { font-size: clamp(88px, 30vw, 160px); }
+  .footer__info { flex-direction: column; align-items: flex-start; }
 }

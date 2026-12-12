@@ -1,0 +1,55 @@
+{%- comment -%}
+  Rodapé de todas as páginas.
+  Com convite ao contato:
+    {% include footer.html titulo='Conte-nos <em class="accent-serif">o que está acontecendo.</em>' texto='Descreva o problema…' %}
+  Sem convite (contato e obrigado):
+    {% include footer.html %}
+  - Links: _data/menu.yml (os mesmos do menu principal)
+  - Telefone, local e slogan: "contato" em _config.yml
+  - Estilos: bloco "Rodapé" no fim de assets/style.css
+{%- endcomment -%}
+{%- assign whatsapp = 'https://wa.me/' | append: site.contato.whatsapp -%}
+<footer class="footer{% unless include.titulo %} footer--contact-compact{% endunless %}" id="rodape">
+{%- if include.titulo %}
+<div class="footer__invite wrap">
+<div class="footer__meta eyebrow"><span>Contato / Lobo Analytics &amp; Business</span><span>{{ site.contato.local }}</span></div>
+<h2 class="footer__title">{{ include.titulo }}</h2>
+<div class="footer__reach">
+<p>{{ include.texto }}</p>
+<div class="footer__actions"><a class="btn btn--cta-project" href="{{ '/contato/' | relative_url }}">Converse sobre seu projeto</a><a class="btn btn--whatsapp" data-whatsapp-link="" href="{{ whatsapp }}" rel="noopener noreferrer" target="_blank">WhatsApp</a></div>
+</div>
+</div>
+{%- endif %}
+<div class="footer__base wrap">
+<nav aria-label="Rodapé" class="footer__nav">
+<div class="footer__col">
+<p class="footer__heading">Navegação</p>
+<ul>
+<li><a href="{{ '/' | relative_url }}">Início</a></li>
+{%- for item in site.data.menu %}
+<li><a href="{{ item.url | relative_url }}">{{ item.titulo }}</a></li>
+{%- endfor %}
+</ul>
+</div>
+{%- for item in site.data.menu %}{% if item.subitens %}
+<div class="footer__col">
+<p class="footer__heading">{{ item.titulo }}</p>
+<ul>
+{%- for sub in item.subitens %}
+<li><a href="{{ sub.url | relative_url }}">{{ sub.titulo }}</a></li>
+{%- endfor %}
+</ul>
+</div>
+{%- endif %}{% endfor %}
+</nav>
+<p aria-hidden="true" class="footer__mark">Lobo</p>
+</div>
+<div class="footer__info wrap">
+<div class="footer__about">
+<p><strong>Lobo Analytics &amp; Business</strong> · Consultoria empresarial em dados, automação e inteligência artificial.</p>
+<p>{{ site.contato.local }} · WhatsApp <a data-whatsapp-link="" href="{{ whatsapp }}" rel="noopener noreferrer" target="_blank">{{ site.contato.telefone }}</a></p>
+<p>© {{ site.time | date: '%Y' }} Lobo Analytics &amp; Business · {{ site.contato.slogan }}</p>
+</div>
+<a class="footer__top" href="#top">Voltar ao topo</a>
+</div>
+</footer>

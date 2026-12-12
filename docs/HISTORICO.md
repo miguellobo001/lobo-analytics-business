@@ -12,7 +12,6 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 ## Pendências
 
 ### Site
-- [ ] **Rodapé compartilhado:** levar o rodapé para `_includes/footer.html`, como foi feito com o menu. Hoje ele é repetido nas páginas e ainda usa links relativos antigos (`../index.html`).
 - [ ] **Hero em 320 px:** a foto do hero da home termina cerca de 11 px antes da borda direita. Problema anterior às mudanças de dez/2026.
 - [ ] **Fotos reais do Miguel:** substituir os retratos gerados por IA (`assets/images/fundador-*.webp`) na home, no sobre e no contato. O Miguel ficou de enviar.
 - [ ] **Origem das imagens:** criar `docs/imagens.md` com origem e licença do hero (`lobo-hero-*.webp`) e das imagens demonstrativas.
@@ -37,6 +36,19 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 ---
 
 ## Histórico
+
+### 12/12/2026 — Rodapé compartilhado e novo layout
+- **Feito:** o rodapé saiu das 11 páginas e foi para `_includes/footer.html`. A parte de baixo ganhou um layout novo:
+  - links em colunas verticais ("Navegação" e "Serviços"), puxados do `_data/menu.yml`, os mesmos do menu;
+  - a marca "Lobo" grande à direita, sem o ponto final;
+  - na última linha, as informações da empresa (descrição, local, WhatsApp, copyright e slogan) e o "Voltar ao topo".
+- **Decisões:**
+  - O convite ao contato acima do rodapé foi mantido igual. Cada página passa o próprio título e texto para o template (`{% include footer.html titulo='…' texto='…' %}`). Contato e obrigado usam a versão compacta, sem convite.
+  - Foram removidas 102 linhas de CSS antigo da barra e da marca, espalhadas pelo arquivo; o novo estilo ficou num bloco único "Rodapé" no fim do `style.css`. As regras do convite não foram mexidas.
+  - O e-mail pessoal não foi exposto no rodapé; o contato público é o WhatsApp.
+  - O ano do copyright passa a vir da data de montagem do site.
+- **Verificação:** build e teste estático passaram; prints em 1440, 1024, 390 e 320 px. A marca "Lobo" fica dentro da margem e o telefone não quebra no celular. O convite aparece vazio nas capturas por causa da animação de entrada ao rolar (`motion.js`), que já existia; com a animação concluída, ele aparece normalmente.
+- **Pendência concluída:** "Rodapé compartilhado".
 
 ### 12/12/2026 — Endereços limpos, sem `index.html`
 - **Feito:** links internos, menu (`_data/menu.yml`), rodapés, botões, canonicals, `og:url`, dados estruturados (JSON-LD), `sitemap.xml`, o redirecionamento do formulário e as páginas de redirecionamento antigas passaram de `/pasta/index.html` para `/pasta/`. Foram 190 referências em 12 páginas, no sitemap e no menu.
