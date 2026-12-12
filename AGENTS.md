@@ -102,5 +102,6 @@ Antes de entregar, informe: arquivos alterados, testes realizados (não alegue t
 3. **Pendência concluída sai da lista** e é citada na entrada do histórico que a concluiu.
 4. Trabalho desfeito ou descartado também entra no histórico, com o motivo.
 5. Não reescreva entradas antigas; se algo estiver errado, registre a correção numa entrada nova.
+6. **Não crie arquivos `.md` de entrega soltos na raiz** (relatórios, "alterações", "revisão"...). O registro vai neste histórico; um documento de referência longo vai em `docs/`. Na raiz ficam apenas `AGENTS.md`, `CLAUDE.md` e `README.md`. Documentos antigos estão em `docs/arquivo/`.
 
 No início de uma sessão, leia as Pendências para saber o que está em aberto.

@@ -17,7 +17,8 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 - [ ] **Nova home:** redesign ainda não iniciado. A proposta de 12/12 (direção A, "Caderno de diagnóstico", com tabela comparativa de ofertas) foi descartada para trabalharmos etapa por etapa. Recomeçar pelo diagnóstico quando for a vez da home.
 - [ ] **Fotos reais do Miguel:** substituir os retratos gerados por IA (`assets/images/fundador-*.webp`) na home, no sobre e no contato. O Miguel ficou de enviar.
 - [ ] **Origem das imagens:** criar `docs/imagens.md` com origem e licença do hero (`lobo-hero-*.webp`) e das imagens demonstrativas.
-- [ ] **Limpeza de documentos antigos:** os `.md` da raiz (`RELATORIO_TECNICO.md`, `DESIGN_UNIFICADO.md` etc.) não são mais publicados. Avaliar mover para `docs/` ou apagar.
+- [ ] **Validações de SEO pós-publicação** (registradas em `docs/arquivo/SEO_CONSULTORIA_DADOS.md`): conferir as páginas no PageSpeed, no Rich Results Test e no Schema Markup Validator, e a indexação no Search Console. `[CONFIRMAR: já foi feito?]`
+- [ ] **Contatos duplicados no código:** o e-mail e o WhatsApp estão no `_config.yml` e também em `assets/contact.js`. Centralizar num lugar só para evitar divergência.
 
 ### Medição e anúncios
 - [ ] **Google Ads e Analytics:** criar as contas. Depois, instalar a tag com aviso de consentimento de cookies (LGPD) e cadastrar duas conversões: "URL contém `/obrigado/`" e clique no WhatsApp (por evento).
@@ -26,6 +27,7 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 ### Conteúdo a confirmar
 - [ ] `[CONFIRMAR]` Prazo típico do Diagnóstico Empresarial, para usar nas páginas.
 - [ ] `[CONFIRMAR]` Amostras reais da voz da equipe em `.agents/skills/voz-lobo/referencias.md`.
+- [ ] `[CONFIRMAR]` Número de WhatsApp `+55 61 99219-8031`: o documento antigo de contato alertava para "registros históricos divergentes". Confirmar que é o número certo (está no site, no `_config.yml` e no `contact.js`).
 
 ### Responsável: Miguel
 - [ ] Conferir na planilha "Contatos do site" as linhas de teste (Teste Claude 1 a 4 e a do `testarEnvio`) e os e-mails de aviso; depois, apagar as linhas de teste.
@@ -37,6 +39,17 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 ---
 
 ## Histórico
+
+### 12/12/2026 — Limpeza da documentação
+- **Feito:** os 8 documentos soltos na raiz (`ALTERACOES_CTA`, `CONTATO_CONFIGURACAO`, `DESIGN_UNIFICADO`, `MENU_FIXO`, `PREVIA_FOTOS_IA`, `RELATORIO_TECNICO`, `REVISAO_EDITORIAL`, `SEO_CONSULTORIA_DADOS`) e o README antigo foram movidos para `docs/arquivo/`, com índice em `docs/arquivo/LEIAME.md`. O `README.md` foi reescrito com o estado atual (Jekyll, onde fica cada coisa, como rodar e publicar).
+- **Decisões:**
+  - Nada foi apagado: tudo foi movido com `git mv`, preservando o histórico.
+  - Na raiz ficam só o `AGENTS.md` e o `CLAUDE.md` (as ferramentas de IA os procuram ali) e o `README.md` (exibido pelo GitHub).
+  - Novos registros de entrega vão para este histórico, não para arquivos `.md` novos na raiz (regra no `AGENTS.md`).
+  - Os parâmetros técnicos ainda válidos do README antigo (carrossel e título rotativo) foram conferidos no código e copiados para o README novo.
+- **Pendências novas** tiradas dos documentos antigos: validações de SEO pós-publicação, confirmação do número de WhatsApp e contatos duplicados no código.
+- **Pendência concluída:** "Limpeza de documentos antigos".
+- **Verificação:** o site montado ficou idêntico, arquivo por arquivo, ao de antes da limpeza.
 
 ### 12/12/2026 — Histórico do projeto
 - Criado este arquivo e a regra (AGENTS.md, seção 7) de registrar tarefas, decisões e pendências ao concluir cada trabalho.

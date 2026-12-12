@@ -1,55 +1,47 @@
-# Lobo Analytics & Business — guia técnico
+# Lobo Analytics & Business — site
 
-Site institucional **estático**, sem build, frameworks ou dependências remotas.
+Site institucional publicado em **https://www.loboanalytics.com.br/**, hospedado no GitHub Pages e montado pelo Jekyll.
 
-## Estrutura
+## Onde está cada coisa
 
-- `index.html`: página inicial.
-- `servicos/`, `especialidades/`, `metodo/`, `sobre/`, `contato/`: páginas internas.
-- `assets/style.css`: estilos do layout, cores e pontos de quebra.
-- `assets/motion.css`: estilos dos movimentos e acessibilidade.
-- `assets/script.js`: menu e cópia da mensagem de contato.
-- `assets/motion.js`: revelação bidirecional, profundidade e rolagem suave.
-- `assets/gallery-fade.js`: cobertura do carrossel, apenas na página inicial.
-- `assets/hero-rotator.js`: alternância do título, apenas na página inicial.
-- `assets/images/`: imagens WebP utilizadas nas páginas.
+| O quê | Onde |
+|---|---|
+| Páginas | `index.html`, `servicos/`, `sobre/`, `contato/`, `artigos/`, `obrigado/`. Cada página fica em `<pasta>/index.html` |
+| Redirecionamentos de URLs antigas | `especialidades/` e `metodo/` |
+| Cabeçalho e menu (todas as páginas) | `_includes/header.html`; itens em `_data/menu.yml` |
+| Configuração, contatos e formulário | `_config.yml` |
+| Estilos | `assets/style.css` (geral; menu no bloco final), `assets/motion.css` (movimento), `assets/dados.css` (consultoria de dados e artigo) |
+| Scripts | `assets/script.js` (menu e cabeçalho), `assets/contact.js` (formulário e WhatsApp), `assets/motion.js` (revelação e rolagem), `assets/hero-rotator.js` e `assets/gallery-fade.js` (só na home), `assets/dados.js` (simulador), `assets/project-mosaic.js` (Projetos) |
+| Imagens | `assets/images/` |
+| Formulário → Planilha Google | `integracoes/google-apps-script/` (código e passo a passo) |
+| Teste automático | `tests/validar_estatico.py` |
+| Documentação | `docs/` (ver abaixo) |
 
-## Parâmetros atuais preservados
+## Ver o site localmente
 
-- Sobreposição do carrossel no JavaScript: `base = mobile ? 66 : 95`;
-  `extra = mobile ? 40 : 65`.
-- Máscara da borda da galeria: faixa de 2 px.
-- Título dinâmico: `decidir.`, `priorizar.`, `avançar.` a cada 3,6 s.
-- Movimento reduzido respeitado via `prefers-reduced-motion`.
+```sh
+export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"
+bundle install                  # só na primeira vez
+bundle exec jekyll serve --livereload      # http://localhost:4000
+bundle exec jekyll build && python3 tests/validar_estatico.py   # teste antes de publicar
+```
 
-## Publicação
+Abrir o `.html` direto no navegador não funciona, porque as páginas usam `{% include %}`. Detalhes e solução de problemas estão no `AGENTS.md`.
 
-O site pode ser servido como arquivos estáticos. A pasta `.git` foi excluída
-**somente do ZIP de entrega**, pois são metadados locais de controle de versão,
-não necessários à execução. O repositório publicado não foi alterado.
+## Publicar
 
-## Validação
+Merge na `main` e push. O GitHub Pages monta e publica em cerca de 1 minuto. Se o build falhar, o site continua na versão anterior, e o erro aparece na aba **Actions** do repositório.
 
-O arquivo `tests/validar_estatico.py` confere links de arquivos locais,
-uso de recursos e sintaxe dos JavaScript (se Node.js estiver disponível).
-A aparência, os estados de hover e os gestos reais de rolagem devem ser
-conferidos em um navegador antes de publicar a nova cópia.
+## Documentação
 
-## Estrutura limpa
+- `AGENTS.md`: regras do projeto, para pessoas e para agentes de IA (o `CLAUDE.md` apenas o importa).
+- `docs/CONTEXTO-LOBO.md`: marca, público, ofertas e briefing visual.
+- `docs/HISTORICO.md`: o que foi feito, as decisões e as **pendências**.
+- `docs/arquivo/`: documentos de entregas anteriores, guardados como registro.
+- `.agents/`: agentes e skills de IA do projeto.
 
-O CSS foi formatado, a cascata preservada e declarações necessariamente
-sobrescritas por regras equivalentes foram removidas. O HTML foi indentado
-sem alterar seus textos ou atributos; os arquivos JavaScript foram organizados
-sem introduzir bibliotecas ou infraestrutura de compilação.
+## Detalhes que vale preservar
 
-Se for publicar a versão revisada, copie **somente o conteúdo desta pasta**
-para o repositório de hospedagem. O diretório `.git` anterior permanece
-exclusivamente no projeto original do desenvolvedor, não neste ZIP.
-
-
-## Arquitetura de navegação simplificada
-
-- **Serviços** contém três ofertas comerciais. As quatro competências (Dados e BI, Automação, IA aplicada e Ciência de Dados) ficam dentro de `servicos/projetos-de-transformacao/index.html`, com âncoras `#dados-bi`, `#automacao`, `#ia-aplicada` e `#ciencia-dados`.
-- **Sobre a Lobo** integra o Método Lobo em `sobre/index.html#metodo-lobo`.
-- Os antigos caminhos `especialidades/` e `metodo/` são redirecionamentos compatíveis com links já compartilhados e não aparecem nos menus.
-- As imagens do carrossel, o título dinâmico, os scripts de rolagem e a identidade visual foram preservados.
+- Título da home alterna `decidir.`, `priorizar.` e `avançar.` a cada 3,6 s (`assets/hero-rotator.js`).
+- Sobreposição do carrossel da home: `base = mobile ? 66 : 95` e `extra = mobile ? 40 : 65` (`assets/gallery-fade.js`).
+- Movimento reduzido (`prefers-reduced-motion`) é respeitado em todos os efeitos.
