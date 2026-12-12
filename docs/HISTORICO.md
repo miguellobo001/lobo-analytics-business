@@ -37,6 +37,11 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 
 ## Histórico
 
+### 12/12/2026 — Regra: commit só depois da validação do Miguel
+- **Decisão (Miguel):** a partir de agora, mudanças ficam sem commit até ele validar a versão. Ajustes pedidos na validação entram na mesma rodada; versão rejeitada é desfeita sem commit. Push e publicação continuam dependendo de pedido.
+- **Onde ficou:** `AGENTS.md` (Proteção da produção e seção 7), skill `melhorar-pagina` e agente `desenvolvedor-front`.
+- **Validado junto:** o rodapé sem a linha divisória do topo (experimento `ff81a38`) foi aprovado e fica.
+
 ### 12/12/2026 — Rodapé: sem a linha divisória do topo (experimento)
 - **Feito:** removida a linha horizontal no topo do rodapé, entre o destaque de contato e os links. O destaque e o rodapé passam a formar um bloco escuro contínuo; o divisor entre os links e o "Lobo" continua.
 - **Status:** experimento pedido pelo Miguel, em commit separado para facilitar a volta (`git revert`).

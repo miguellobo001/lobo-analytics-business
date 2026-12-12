@@ -14,7 +14,7 @@ Faça uma página por vez, em uma branch. Se for um redesign geral, a homepage v
 5. `desenvolvedor-front`: implementação.
 6. `especialista-conversao` e `revisor-final`: conferência (o revisor aplica também `critica-design`).
 7. Corrija o que bloquear e mostre o resultado: arquivos alterados, testes feitos, limitações e `[CONFIRMAR: ...]` pendentes.
-8. Atualize `docs/HISTORICO.md` (o que foi feito, decisões, pendências novas e concluídas) antes do commit. **Push e publicação só com pedido.**
+8. **Espere a validação do Miguel** antes do commit. Com a versão aprovada, atualize `docs/HISTORICO.md` (o que foi feito, decisões, alternativas descartadas, pendências novas e concluídas) e faça o commit. **Push e publicação só com pedido.**
 
 Cada agente começa sem contexto: informe a página, os arquivos, as decisões já aprovadas e onde salvar.
 
