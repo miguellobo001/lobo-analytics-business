@@ -93,4 +93,14 @@ Nesta máquina, se `bundle install` falhar compilando gems ("compiler failed to 
 - Novo agente ou skill: crie em `.agents/` com frontmatter `name` e `description` em português e atualize as tabelas acima.
 
 ## 6. Entrega
-Antes de entregar, informe: arquivos alterados, testes realizados (não alegue testes não feitos), limitações, `[CONFIRMAR: ...]` pendentes e os comandos `git add/commit/push` sugeridos, sem executá-los sem autorização.
+Antes de entregar, informe: arquivos alterados, testes realizados (não alegue testes não feitos), limitações, `[CONFIRMAR: ...]` pendentes e os comandos `git add/commit/push` sugeridos, sem executá-los sem autorização. Atualize o histórico (seção 7) antes do commit da tarefa.
+
+## 7. Histórico e pendências — obrigatório
+`docs/HISTORICO.md` é o registro do projeto. **Sempre que concluir uma tarefa** (antes do commit ou da entrega), atualize-o:
+1. **Histórico:** acrescente uma entrada no topo com data, título e, se for o caso, horário de publicação. Inclua o que foi feito, as **decisões tomadas e o motivo** (inclusive alternativas descartadas), a verificação feita e os commits.
+2. **Pendências:** inclua o que ficou para depois, o que foi descoberto e não resolvido e os `[CONFIRMAR]` em aberto. Indique o responsável quando for do Miguel.
+3. **Pendência concluída sai da lista** e é citada na entrada do histórico que a concluiu.
+4. Trabalho desfeito ou descartado também entra no histórico, com o motivo.
+5. Não reescreva entradas antigas; se algo estiver errado, registre a correção numa entrada nova.
+
+No início de uma sessão, leia as Pendências para saber o que está em aberto.

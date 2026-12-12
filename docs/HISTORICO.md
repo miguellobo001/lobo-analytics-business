@@ -1,0 +1,93 @@
+# Histórico do projeto e pendências
+
+Registro do que foi feito no site, das decisões tomadas e do que falta fazer. Não é publicado (a pasta `docs/` está excluída no `_config.yml`).
+
+**Como manter** (regra completa no `AGENTS.md`, seção 7):
+- Ao concluir uma tarefa, acrescente uma entrada no **Histórico**, no topo, com a mais recente primeiro.
+- Pendência nova vai para **Pendências**. Pendência concluída **sai da lista** e é citada na entrada do histórico que a concluiu.
+- Não reescreva entradas antigas; corrija com uma nova entrada.
+
+---
+
+## Pendências
+
+### Site
+- [ ] **Rodapé compartilhado:** levar o rodapé para `_includes/footer.html`, como foi feito com o menu. Hoje ele é repetido nas páginas e ainda usa links relativos antigos (`../index.html`).
+- [ ] **Hero em 320 px:** a foto do hero da home termina cerca de 11 px antes da borda direita. Problema anterior às mudanças de dez/2026.
+- [ ] **Nova home:** redesign ainda não iniciado. A proposta de 12/12 (direção A, "Caderno de diagnóstico", com tabela comparativa de ofertas) foi descartada para trabalharmos etapa por etapa. Recomeçar pelo diagnóstico quando for a vez da home.
+- [ ] **Fotos reais do Miguel:** substituir os retratos gerados por IA (`assets/images/fundador-*.webp`) na home, no sobre e no contato. O Miguel ficou de enviar.
+- [ ] **Origem das imagens:** criar `docs/imagens.md` com origem e licença do hero (`lobo-hero-*.webp`) e das imagens demonstrativas.
+- [ ] **Limpeza de documentos antigos:** os `.md` da raiz (`RELATORIO_TECNICO.md`, `DESIGN_UNIFICADO.md` etc.) não são mais publicados. Avaliar mover para `docs/` ou apagar.
+
+### Medição e anúncios
+- [ ] **Google Ads e Analytics:** criar as contas. Depois, instalar a tag com aviso de consentimento de cookies (LGPD) e cadastrar duas conversões: "URL contém `/obrigado/`" e clique no WhatsApp (por evento).
+- [ ] **CRM:** nenhum escolhido. Quando houver, ligar no script do Google (mantendo a planilha como cópia) ou importar a planilha.
+
+### Conteúdo a confirmar
+- [ ] `[CONFIRMAR]` Prazo típico do Diagnóstico Empresarial, para usar nas páginas.
+- [ ] `[CONFIRMAR]` Amostras reais da voz da equipe em `.agents/skills/voz-lobo/referencias.md`.
+
+### Responsável: Miguel
+- [ ] Conferir na planilha "Contatos do site" as linhas de teste (Teste Claude 1 a 4 e a do `testarEnvio`) e os e-mails de aviso; depois, apagar as linhas de teste.
+
+### Manutenção
+- [ ] Atualizar o Xcode ou as Command Line Tools: o compilador C da máquina falha com o SDK do macOS 27 (contornado com `SDKROOT`, ver `AGENTS.md`).
+- [ ] Apagar branches já incorporadas à `main`: locais `chore/integracao-agentes`, `feat/menu`, `feat/formulario` e `feat/obrigado`; remotas `feat/formulario` e `feat/obrigado`. Avaliar as antigas `feat/lobo-master-v5` e `feat/site-claro`.
+
+---
+
+## Histórico
+
+### 12/12/2026 — Histórico do projeto
+- Criado este arquivo e a regra (AGENTS.md, seção 7) de registrar tarefas, decisões e pendências ao concluir cada trabalho.
+
+### 12/12/2026 — Página de obrigado (publicada às 14:50)
+- **Feito:** página `/obrigado/` com confirmação, prazo de resposta, "o que acontece agora" em 4 etapas, WhatsApp e link para o guia de custos. O formulário redireciona para ela só quando o envio dá certo; em caso de erro, a pessoa fica no contato com os dados preservados.
+- **Decisões:**
+  - A página serve como ponto de medição de conversões para o futuro Google Ads ("URL contém `/obrigado/`").
+  - Tem `noindex`, fica fora do `sitemap.xml` e não recebe links de outras páginas, para contar só envios reais.
+  - Nenhuma tag instalada por enquanto, porque ainda não há contas. Tags só com aviso de cookies e sem dados pessoais.
+  - A 4ª etapa ("Proposta por escrito") usa uma informação que já está publicada na página de Projetos.
+- **Verificação:** envio real no site publicado levou a `/obrigado/`.
+- **Commit:** `7971ae2`.
+
+### 12/12/2026 — Formulário de contato enviando dados (publicado às 14:34)
+- **Feito:** o formulário deixou de abrir o aplicativo de e-mail e passou a enviar para um Google Apps Script na conta `miguellobo001@gmail.com`. O script grava cada contato na planilha "Contatos do site" e manda um e-mail de aviso. Código versionado em `integracoes/google-apps-script/`, com passo a passo no `LEIAME.md`.
+- **Decisões:**
+  - Google Planilha foi escolhida em vez de Formspree e Web3Forms: é gratuita, os dados ficam com a Lobo, a planilha serve de histórico de contatos e o caminho para um futuro CRM fica mais fácil.
+  - O formulário continua com o design do site; formulário embutido de CRM ficou descartado por causa de cookies e visual.
+  - O e-mail de aviso pode ser trocado na propriedade `EMAIL_AVISO` do script, sem publicar de novo.
+  - Prazo de resposta: "em até 1 dia útil". Guarda dos dados: até 2 anos (no aviso de privacidade).
+  - Proteções: campo-armadilha, tempo mínimo de 3 s, validação, limites de tamanho e bloqueio de fórmulas na planilha.
+  - Sem endereço configurado em `_config.yml`, o formulário volta ao modo antigo (mailto).
+- **Commits:** `b8c0a00`, `41535b4`.
+
+### 12/12/2026 — Migração para o Jekyll (publicada às 14:34)
+- **Feito:** o site passou a ser montado pelo Jekyll, que o GitHub Pages já usava. O cabeçalho e o menu vêm de `_includes/header.html`, com itens em `_data/menu.yml`. O `_config.yml` deixou de publicar documentos internos. O teste estático passou a validar `_site/`.
+- **Decisões:**
+  - Jekyll foi escolhido em vez de um script de sincronização ou de menu por JavaScript, para "deixar as coisas como devem ser".
+  - Pré-visualização local com `github-pages 233` / Jekyll 3.10 e Ruby 3.3 (`brew install ruby@3.3`), as mesmas versões do GitHub. O Ruby 4 não é compatível com a versão atual da gem.
+  - Links internos novos no formato `/pasta/index.html`, o mesmo dos canonicals.
+- **Descoberta:** o site publicado expunha `RELATORIO_TECNICO.html`, outros 7 documentos `.md`, `tests/` e um CSS de tema. Tudo passou a dar 404.
+- **Commit:** `5041d70` (junto com o menu).
+
+### 12/12/2026 — Menu novo (publicado às 14:34)
+- **Feito:** no computador (a partir de 1024 px), os links ficam visíveis no cabeçalho. No celular, o painel ganhou as ofertas e os contatos. Acessibilidade: o botão vira "Fechar", o foco é gerenciado, o Tab fica preso no painel, o Esc fecha e a página atual fica marcada com `aria-current`. O CSS do menu foi consolidado num bloco único (349 linhas espalhadas removidas).
+- **Decisões:**
+  - Itens: Serviços (com as 4 ofertas), Conteúdos (guia de custos), Sobre a Lobo e Contato.
+  - Saíram "Início" (o logo já leva à home) e "WhatsApp" da lista.
+  - "Método" não entrou no menu.
+  - O WhatsApp continua como botão de destaque no cabeçalho.
+- **Commit:** `5041d70`.
+
+### 12/12/2026 — Proposta de nova home (descartada)
+- Feitos o diagnóstico da home e três direções de arte. A escolhida foi a A ("Caderno de diagnóstico") com a tabela comparativa de ofertas da C, e os textos foram propostos.
+- **Decisão:** desfazer e trabalhar o site etapa por etapa, começando pelo menu. Os documentos foram apagados; nada foi publicado. A home continua em Pendências.
+
+### 12/12/2026 — Integração de agentes e skills
+- **Feito:** o `AGENTS.md` virou a fonte única de instruções (o `CLAUDE.md` só o importa). Agentes e skills ficam em `.agents/`, e `.claude/agents` e `.claude/skills` são links simbólicos para lá. Skills sobrepostas foram fundidas (8 no total) e 7 agentes foram ajustados.
+- **Decisões:**
+  - Três direções de arte em redesign geral; duas em página interna.
+  - Larguras de teste: 320, 360, 390, 768, 1024 e 1440 px.
+  - Commit em branch permitido; push, merge e deploy só com autorização.
+- **Commit:** `46765ba`.
