@@ -18,8 +18,10 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 - [ ] **Validações de SEO pós-publicação** (registradas em `docs/arquivo/SEO_CONSULTORIA_DADOS.md`): conferir as páginas no PageSpeed, no Rich Results Test e no Schema Markup Validator, e a indexação no Search Console. Depois da mudança para endereços limpos (12/12), reenviar o `sitemap.xml` no Search Console. `[CONFIRMAR: já foi feito?]`
 - [ ] **Contatos duplicados no código:** o e-mail e o WhatsApp estão no `_config.yml` e também em `assets/contact.js`. Centralizar num lugar só para evitar divergência.
 
+- [ ] **Revisão jurídica da política de privacidade** (`/privacidade/`): o texto foi escrito com base nos fatos do site, mas não substitui a leitura de um advogado.
+
 ### Medição e anúncios
-- [ ] **Google Ads e Analytics:** criar as contas. Depois, instalar a tag com aviso de consentimento de cookies (LGPD) e cadastrar duas conversões: "URL contém `/obrigado/`" e clique no WhatsApp (por evento).
+- [ ] **Google Ads e Analytics:** criar as contas. Depois, instalar a tag com aviso de consentimento de cookies (LGPD) e cadastrar duas conversões: "URL contém `/obrigado/`" e clique no WhatsApp (por evento). **Ao instalar, atualizar a seção "Cookies" e a data de `/privacidade/`.**
 - [ ] **CRM:** nenhum escolhido. Quando houver, ligar no script do Google (mantendo a planilha como cópia) ou importar a planilha.
 
 ### Conteúdo a confirmar
@@ -36,6 +38,20 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 ---
 
 ## Histórico
+
+### 12/12/2026 — Política de privacidade, dados da empresa e ajustes finos do rodapé
+- **Feito:**
+  - Página `/privacidade/` em linguagem simples. Seções: responsável, dados coletados, finalidade e base legal (LGPD art. 7º, V), onde ficam os dados (planilha Google, possivelmente fora do Brasil), compartilhamento (nenhum, salvo exigência legal), guarda de até 2 anos, direitos e como exercê-los, cookies (nenhum de publicidade ou análise hoje) e data de atualização.
+  - Rodapé: a última linha ficou "© Lobo Analytics & Business · CNPJ · Política de privacidade · Instagram". O aviso do formulário ganhou o link para a política.
+  - Instagram (`@loboanalytics`) nos dados estruturados (`sameAs`) das 9 páginas que os têm.
+  - Razão social, CNPJ e Instagram centralizados em `_config.yml` (`empresa`, `contato.instagram`).
+  - Rodapé: o "Lobo" passou a ocupar cerca de 75–80% da metade direita (`clamp(96px, 15.5vw, 400px)`). O vão entre as colunas Navegação e Serviços cresce com a tela (de ~68 px em 901 a ~143 px em 2560), e o espaço entre os links também (de 10 a 16 px).
+- **Decisões:**
+  - Razão social exibida como no cadastro, só formatada: "44.096.726 Miguel Bolzan Gonçalves Lobo"; CNPJ 44.096.726/0001-45 (dígitos conferidos; cadastro ativo consultado na BrasilAPI). Escolha do Miguel.
+  - E-mail para pedidos de dados: `miguellobo001@gmail.com`.
+  - Termos de uso e política de cookies separada ficaram de fora por ora: o site não vende nem tem login, e hoje não usa cookies.
+  - A política só descreve o que é fato hoje; nada foi presumido.
+- **Verificação:** build e teste estático passaram (13 páginas); JSON-LD válido nas 9 páginas; nenhum `[CONFIRMAR]` no site; rodapé medido de 320 a 2560 px sem transbordar; política conferida em 1440 e 390 px.
 
 ### 12/12/2026 — Regra: commit só depois da validação do Miguel
 - **Decisão (Miguel):** a partir de agora, mudanças ficam sem commit até ele validar a versão. Ajustes pedidos na validação entram na mesma rodada; versão rejeitada é desfeita sem commit. Push e publicação continuam dependendo de pedido.

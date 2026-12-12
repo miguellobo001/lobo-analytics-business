@@ -3334,7 +3334,9 @@ body.menu-open { overflow: hidden; }
   grid-row: 1;
   justify-self: center;
   display: flex;
-  gap: 32px clamp(32px, 4vw, 72px);
+  /* Vão entre as colunas Navegação e Serviços, crescendo com a tela
+     (~68 px em 901, ~93 em 1440, ~114 em 1920, ~143 em 2560). */
+  gap: 32px clamp(56px, calc(4.5vw + 28px), 160px);
 }
 .footer__heading {
   margin: 0 0 14px;
@@ -3344,7 +3346,8 @@ body.menu-open { overflow: hidden; }
   text-transform: uppercase;
   color: #d7b493;
 }
-.footer__nav ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+/* Espaço entre os links: 10 px no celular, crescendo até ~16 px em telas grandes. */
+.footer__nav ul { display: grid; gap: clamp(10px, calc(.5vw + 6px), 16px); margin: 0; padding: 0; list-style: none; }
 .footer__nav a { font-size: 15px; line-height: 1.35; color: var(--paper); text-underline-offset: 5px; }
 .footer__nav a:hover { color: #e2c3a5; text-decoration: underline; }
 .footer__nav a:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
@@ -3354,7 +3357,7 @@ body.menu-open { overflow: hidden; }
   grid-row: 1;
   justify-self: center;
   margin: 0;
-  font-size: clamp(88px, 11vw, 190px);
+  font-size: clamp(96px, 15.5vw, 400px); /* ~75-80% da metade direita */
   font-weight: 700;
   line-height: .76;
   letter-spacing: -.095em;
@@ -3365,6 +3368,9 @@ body.menu-open { overflow: hidden; }
   padding-right: .095em;
 }
 
+.footer__copy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer__copy a:hover { color: #e2c3a5; }
+.footer__copy a:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
 .footer__copy {
   margin-top: clamp(24px, 2.4vw, 34px);
   margin-bottom: 0; /* as laterais ficam com o .wrap, que centraliza o bloco */
@@ -3377,9 +3383,22 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 900px) {
   .footer__inner { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
   .footer__inner::before { grid-column: 1; grid-row: 2; height: 1px; }
-  .footer__nav { grid-column: 1; grid-row: 1; }
+  .footer__nav { grid-column: 1; grid-row: 1; column-gap: clamp(28px, 7vw, 64px); }
   .footer__mark { grid-column: 1; grid-row: 3; font-size: clamp(88px, 24vw, 170px); }
 }
 @media (max-width: 400px) {
-  .footer__nav { gap: 28px; }
+  .footer__nav { column-gap: 28px; }
 }
+
+
+/* =====================================================================
+   Páginas de texto legal (ex.: /privacidade/). Leitura confortável:
+   linha de até ~70 caracteres, títulos curtos, listas simples.
+   ===================================================================== */
+.legal { max-width: 70ch; }
+.legal__date { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.legal h2 { margin: 36px 0 10px; font-size: clamp(21px, 2vw, 26px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.legal p, .legal li { font-size: 16px; line-height: 1.65; color: #3d4d54; }
+.legal p { margin: 0 0 12px; }
+.legal ul { margin: 0 0 12px; padding-left: 20px; }
+.legal a { text-decoration: underline; text-underline-offset: 3px; }

@@ -16,6 +16,12 @@ contato:
   local: "Brasília – DF · Atendimento em todo o Brasil"
   slogan: "O resultado começa agora."
   email: "miguellobo001@gmail.com"
+  instagram: "loboanalytics"
+
+# Dados da empresa (política de privacidade e rodapé).
+empresa:
+  razao_social: "44.096.726 Miguel Bolzan Gonçalves Lobo"
+  cnpj: "44.096.726/0001-45"
 
 # Formulário de contato (contato/index.html).
 # endereco: URL /exec do Google Apps Script (integracoes/google-apps-script/).

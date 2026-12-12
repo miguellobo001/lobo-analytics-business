@@ -39,6 +39,7 @@
             "logo": "https://www.loboanalytics.com.br/assets/logo-simbolo-oficial.png",
             "description": "Consultoria empresarial especializada em dados, inteligência de negócios, automação de processos e inteligência artificial.",
             "slogan": "O resultado começa agora.",
+            "sameAs": ["https://www.instagram.com/loboanalytics/"],
             "founder": {
                 "@type": "Person",
                 "name": "Miguel Lobo"
@@ -167,7 +168,7 @@
 <button class="btn btn--whatsapp" data-contact-whatsapp="" type="button">Enviar pelo WhatsApp</button>
 </div>
 <p class="lobo-form__status" id="contact-form-status" role="status"></p>
-{% if envio_direto > 0 %}<p class="lobo-form__notice">Usamos estes dados só para responder ao seu contato. Eles ficam guardados na conta Google da Lobo por até 2 anos e não são compartilhados. Para corrigir ou excluir suas informações, escreva para {{ site.contato.email }}.</p>
+{% if envio_direto > 0 %}<p class="lobo-form__notice">Usamos estes dados só para responder ao seu contato. Eles ficam guardados na conta Google da Lobo por até 2 anos e não são compartilhados. Para corrigir ou excluir suas informações, escreva para {{ site.contato.email }}. Veja a <a href="{{ '/privacidade/' | relative_url }}">política de privacidade</a>.</p>
 {% else %}<p class="lobo-form__notice">A mensagem será preparada no aplicativo escolhido. Você revisa e confirma o envio. Não guardamos as informações neste site.</p>
 {% endif %}
 </form>
