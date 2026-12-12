@@ -89,7 +89,7 @@ Nesta máquina, se `bundle install` falhar compilando gems ("compiler failed to 
 - Agentes que não editam (`auditor-site`, `revisor-final`) e a skill `critica-design` não alteram código.
 - Cada agente começa sem contexto: informe a página, os arquivos, as decisões já aprovadas e onde salvar.
 - Direções de arte: **três** em redesign geral ou da homepage; **duas** ao ajustar uma página interna dentro de uma direção aprovada.
-- Larguras de teste: 320, 360, 390, 768, 1024 e 1440 px. Teste automatizado: `bundle exec jekyll build && python3 tests/validar_estatico.py` (valida `_site/`, o que é publicado). Verificação visual em `http://localhost:4000` com `bundle exec jekyll serve`.
+- Larguras de teste: 320, 360, 390, 768, 1024, 1440 e 1920 px. Em toda revisão visual, confira os espaçamentos: vazios grandes sem função e conteúdo espalhado ou grudado numa borda em telas largas. Teste automatizado: `bundle exec jekyll build && python3 tests/validar_estatico.py` (valida `_site/`, o que é publicado). Verificação visual em `http://localhost:4000` com `bundle exec jekyll serve`.
 - Revisão feita por agente ou skill não substitui aprovação humana.
 - Ferramentas sem subagentes nativos (ex.: Codex): leia `.agents/agents/<nome>.md` e assuma o papel descrito, carregando as skills listadas no campo `skills:`.
 - Novo agente ou skill: crie em `.agents/` com frontmatter `name` e `description` em português e atualize as tabelas acima.

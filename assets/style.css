@@ -3305,57 +3305,67 @@ body.menu-open { overflow: hidden; }
 
 /* =====================================================================
    Rodapé — _includes/footer.html (dez/2026).
-   Links em colunas na metade esquerda, a marca "Lobo" centralizada na
-   metade direita e o copyright centralizado no fim.
+   A linha divisória ocupa a largura do site; o conteúdo fica num bloco de
+   largura máxima, centralizado, para não se espalhar em telas largas:
+   colunas de links à esquerda, a marca "Lobo" à direita, copyright no fim.
    Ajuste aqui; não sobrescreva em outro lugar.
    ===================================================================== */
-.footer { padding: 0 0 clamp(18px, 2vw, 26px); }
+.footer { padding: 0 0 clamp(16px, 1.6vw, 22px); }
 .footer__base {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(32px, 5vw, 80px);
   border-top: 1px solid rgba(242,238,231,.3);
-  padding-top: clamp(32px, 3.5vw, 52px);
+  padding-top: clamp(28px, 2.6vw, 40px);
 }
-.footer__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 48px); align-self: start; }
+.footer__inner {
+  max-width: 1120px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px clamp(40px, 6vw, 96px);
+}
+.footer__nav { display: flex; align-self: start; gap: 32px clamp(48px, 6vw, 96px); }
 .footer__heading {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-family: "Courier New", monospace;
   font-size: 11px;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: #d7b493;
 }
-.footer__nav ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.footer__nav ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .footer__nav a { font-size: 15px; line-height: 1.35; color: var(--paper); text-underline-offset: 5px; }
 .footer__nav a:hover { color: #e2c3a5; text-decoration: underline; }
 .footer__nav a:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
 
 .footer__mark {
   margin: 0;
-  justify-self: center;
-  font-size: clamp(96px, 15vw, 240px);
+  font-size: clamp(96px, 12vw, 190px);
   font-weight: 700;
   line-height: .76;
   letter-spacing: -.095em;
   white-space: nowrap;
   color: var(--paper);
   /* O espaçamento negativo também vale após a última letra; compensa para
-     a palavra ficar de fato centralizada. */
+     a palavra terminar onde termina a caixa. */
   padding-right: .095em;
 }
 
 .footer__copy {
-  margin-top: clamp(32px, 3.5vw, 52px);
+  margin-top: clamp(24px, 2.4vw, 34px);
   margin-bottom: 0; /* as laterais ficam com o .wrap, que centraliza o bloco */
   text-align: center;
   font-size: 12px;
   color: #c3d1d4;
 }
 
+/* Tablet: as duas colunas lado a lado e a marca centralizada abaixo. */
+@media (max-width: 900px) {
+  .footer__inner { grid-template-columns: 1fr; }
+  .footer__nav { justify-self: center; }
+  .footer__mark { justify-self: center; font-size: clamp(96px, 22vw, 170px); }
+}
 @media (max-width: 730px) {
-  .footer__base { grid-template-columns: 1fr; gap: 40px; }
-  .footer__nav { gap: 28px 24px; }
-  .footer__mark { font-size: clamp(88px, 30vw, 160px); }
+  .footer__nav { gap: 28px 32px; }
+  .footer__mark { font-size: clamp(88px, 28vw, 150px); }
 }

@@ -37,6 +37,19 @@ Registro do que foi feito no site, das decisões tomadas e do que falta fazer. N
 
 ## Histórico
 
+### 12/12/2026 — Rodapé: espaçamentos e telas largas; regra de espaçamento no design
+- **Feito:**
+  - O conteúdo do rodapé passou para um bloco de até 1120 px, centralizado, com as colunas de links à esquerda e o "Lobo" à direita. A linha divisória continua na largura do site.
+  - Espaçamentos verticais reduzidos (altura do rodapé de cerca de 330 para cerca de 278 px em 1440 px) e "Lobo" um pouco menor em telas grandes.
+  - No tablet e no celular, links e "Lobo" ficam centralizados, um abaixo do outro.
+- **Motivo:** em telas grandes (print do Miguel em cerca de 1900 px), as colunas se espalhavam pela metade esquerda e sobrava um vazio grande até a marca.
+- **Decisão técnica:** o `<nav>` agrupa as colunas com flex, e não com `display: contents`, que pode tirar a área de navegação dos leitores de tela em alguns navegadores.
+- **Regra nova (pedido do Miguel):** atenção a espaçamentos grandes demais.
+  - A skill `design-lobo` ganhou a seção "Espaçamento".
+  - O `diretor-arte`, o `desenvolvedor-front` e a skill `critica-design` passaram a verificá-la.
+  - A largura de 1920 px entrou nas larguras de teste (AGENTS.md).
+- **Verificação:** build e teste estático passaram; posições medidas e prints em 2560, 1920, 1440, 1024, 768 e 390 px.
+
 ### 12/12/2026 — Rodapé: ajustes e destaque de contato separado
 - **Feito:**
   - Saíram o botão "Voltar ao topo" e as linhas de descrição, local e WhatsApp do rodapé; ficou só "© 2026 Lobo Analytics & Business", centralizado e sem divisória.

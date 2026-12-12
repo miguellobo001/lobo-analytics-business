@@ -18,6 +18,12 @@ Leia `AGENTS.md` e `docs/CONTEXTO-LOBO.md`.
 - Mostrar o trabalho: exemplo de relatório, matriz de prioridades, painel com dados fictícios rotulados.
 - Navegação clara. Consistência entre homepage e páginas internas.
 
+## Espaçamento
+- Desconfie de espaços grandes demais: vazio sem função, colunas espalhadas pela tela, conteúdo grudado numa borda com um buraco do outro lado. Espaço em branco precisa separar ou dar ênfase; se não faz nenhum dos dois, reduza.
+- Agrupe o que é relacionado (links, colunas, título e texto) num bloco com largura máxima, em vez de esticar até as bordas em telas largas.
+- Confira o ritmo vertical: distância entre seções, entre título e texto, e antes do rodapé, sem alturas exageradas.
+- Teste também em tela larga (1920 px) e em tablet (768 a 1024 px), não só em 1440 e no celular.
+
 ## Implementação
 - Só implementar redesign integral depois de a direção visual ser aprovada.
 - Inspecionar estrutura e estilos existentes; diagnosticar a cascata e consolidar tokens e componentes em vez de empilhar overrides.
@@ -27,7 +33,7 @@ Leia `AGENTS.md` e `docs/CONTEXTO-LOBO.md`.
 - Não adicionar dependência sem explicar o motivo.
 
 ## Verificação
-- Testar em 320, 360, 390, 768, 1024 e 1440 px, com imagens efetivamente carregadas.
+- Testar em 320, 360, 390, 768, 1024, 1440 e 1920 px, com imagens efetivamente carregadas.
 - Conferir links, menu, simulador, artigo e formulário (sem envio real).
 - Rodar `bundle exec jekyll build && python3 tests/validar_estatico.py`.
 - Não alegar testes não realizados; registrar limitações.

@@ -8,7 +8,8 @@ description: Criticar protótipos e páginas renderizadas da Lobo, detectar padr
 Leia `docs/CONTEXTO-LOBO.md`. Revise como avaliador crítico, não como defensor da proposta. Não altere código durante a crítica, salvo pedido explícito.
 
 ## O que verificar
-- Screenshots desktop e mobile (320 a 1440 px) comparados com as referências reais e o briefing.
+- Screenshots desktop e mobile (320 a 1920 px) comparados com as referências reais e o briefing.
+- **Espaçamentos:** aponte vazios grandes sem função, conteúdo espalhado ou grudado numa borda em telas largas e alturas de seção exageradas.
 - Composição, fotografia, tipografia, densidade, hierarquia, botões, navegação e coerência entre páginas.
 - Autenticidade e conteúdo factual; evidências de confiança e clareza comercial.
 - Consulte *Signs of AI Design* e *Impeccable* quando disponíveis; são heurísticas, não prova de autoria por IA.
